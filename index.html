@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+  04_line_group_buy - LINE 團購統計與開團系統 (LINE LIFF 前端單頁)
+  目前版號：v0.8.0（最後更新：2026-12-12）
+
+  【近期版次更新紀錄】
+  - v0.8.0 (2026-12-12)：全站用語統一為「團主」；LINE Pay 說明可手動編輯；甜度精簡為無糖/1/3/5/7/正常並採手機對稱 3×2／6 格網格；飲料備註改小括弧；主管理者新增「歷史封存團購一鍵還原」；輸入框 16px 防 iOS 自動縮放。
+  - v0.7.0 (2026-12-12)：常用商品庫依類別多選與編輯；AI 配圖限主管理者；正式 LINE Pay 徽章；合作金庫 006 預設；純件數叫貨單；手動結單確認視窗。
+  - v0.6.0 (2026-12-12)：暖陽 5 主題色系；4 大極速快取與單趟回傳；編輯/開新團分離；匯出預覽彈窗；款式 2 省墨 A4 領貨簽名 Excel。
+  - v0.5.0 (2026-12-12)：套用 ui-ux-pro-max 規範、飲料預設 L/M 尺寸與動態糖冰膠囊、4 大主題代表預設插畫。
+-->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -129,7 +139,7 @@
     }
     .demo-bar select option { color: #111; }
 
-    /* 頂部標頭（買家淺色 vs 團長深藍控制台語境分離） */
+    /* 頂部標頭（買家淺色 vs 團主深藍控制台語境分離） */
     .top-header {
       background: var(--surface);
       padding: 14px 16px 10px;
@@ -489,7 +499,7 @@
       padding: 9px 10px;
       border: 1px solid #D9D2C5;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 16px;
       font-family: inherit;
       background: #FFFEFC;
       color: var(--text);
@@ -832,7 +842,7 @@
       margin-bottom: 14px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.04);
     }
-    /* 飲料糖冰一鍵膠囊（數量 > 0 才展開） */
+    /* 飲料糖冰一鍵膠囊（數量 > 0 才展開；對稱 6 格／窄螢幕 3×2 格完全對齊） */
     .drink-pills-wrap {
       margin-top: 10px;
       padding-top: 10px;
@@ -840,36 +850,51 @@
     }
     .pill-row {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 7px;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .pill-row:last-child { margin-bottom: 0; }
     .pill-row-label {
       font-size: 11px;
       font-weight: 900;
       color: var(--muted);
-      min-width: 34px;
+      min-width: 28px;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+    .pill-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    @media (max-width: 410px) {
+      .pill-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
     }
     .opt-pill {
-      padding: 6px 10px;
-      min-height: 32px;
-      border-radius: 999px;
+      padding: 7px 4px;
+      min-height: 34px;
+      border-radius: 9px;
       border: 1px solid #D5CEC2;
       background: #FFFEFC;
       color: var(--text);
       font-size: 12px;
       font-weight: 700;
+      text-align: center;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
     }
     .opt-pill.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #FFFFFF;
     }
-    /* 團長飲料預設尺寸 L/M 切換 */
+    /* 團主飲料預設尺寸 L/M 切換 */
     .size-toggle {
       display: inline-flex;
       gap: 6px;
@@ -891,7 +916,7 @@
       border-color: var(--primary);
       color: #fff;
     }
-    /* 團長品項進階設定折疊列 */
+    /* 團主品項進階設定折疊列 */
     .adv-toggle {
       width: 100%;
       margin-top: 8px;
@@ -1101,7 +1126,7 @@
         </button>
       </div>
 
-      <!-- ====== 團長／主管理者視圖（編輯與開新團分離＋右上權限與刪除列） ====== -->
+      <!-- ====== 團主／主管理者視圖（編輯與開新團分離＋右上權限與刪除列） ====== -->
       <section id="viewAdmin" class="hidden">
         <div id="adminUtilityRow" class="admin-utility-row" style="margin:-14px -14px 10px;">
           <button id="adminTabSuper" class="admin-util-btn hidden" onclick="switchAdminTab('super')">
@@ -1110,7 +1135,7 @@
           </button>
           <button id="btnDeleteGroupTop" class="admin-util-btn danger-outline" onclick="openDeleteGroupModal()">
             <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-            刪除此團
+            封存下架
           </button>
         </div>
         <div class="sub-tabs">
@@ -1153,7 +1178,7 @@
   <div id="proxyModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-title">
-        <span>➕ 團長代客下單／改單</span>
+        <span>➕ 團主代客下單／改單</span>
         <button class="btn btn-outline btn-sm" onclick="closeModal('proxyModal')">✕</button>
       </div>
       <div class="input-grid" style="margin-bottom:10px;">
@@ -1212,19 +1237,19 @@
     </div>
   </div>
 
-  <!-- 雙重確認刪除團購彈窗 -->
+  <!-- 雙重確認封存下架團購彈窗（底層資料永不真刪，主管理者可隨時還原） -->
   <div id="deleteGroupModal" class="modal-backdrop">
     <div class="modal-box" style="text-align:center;">
-      <div style="font-size:38px;margin-bottom:6px;">⚠️</div>
-      <h3 style="margin:0 0 8px;color:var(--danger);font-size:18px;">確定要刪除此團購嗎？</h3>
+      <div style="font-size:38px;margin-bottom:6px;">📦</div>
+      <h3 style="margin:0 0 8px;color:var(--danger);font-size:18px;">確定要封存下架此團購嗎？</h3>
       <div id="deleteGroupWarnText" style="background:var(--danger-light);color:#8E1F1A;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:12px;text-align:left;"></div>
       <label style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:900;margin-bottom:14px;cursor:pointer;">
         <input id="deleteConfirmCheck" type="checkbox" style="width:18px;height:18px;accent-color:var(--danger);" onchange="document.getElementById('btnConfirmDeleteGroup').disabled = !this.checked" />
-        我確認要清空並刪除此團
+        我確認要從前台封存下架此團
       </label>
       <div class="input-grid">
         <button class="btn btn-outline" onclick="closeModal('deleteGroupModal')">取消</button>
-        <button id="btnConfirmDeleteGroup" class="btn" style="background:var(--danger);color:#fff;" disabled onclick="executeDeleteGroup()">確認永久刪除</button>
+        <button id="btnConfirmDeleteGroup" class="btn" style="background:var(--danger);color:#fff;" disabled onclick="executeDeleteGroup()">確認封存下架</button>
       </div>
     </div>
   </div>
@@ -1312,7 +1337,7 @@
       sliders: '<svg class="svg-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
     };
 
-    const DRINK_SUGARS = ['無糖', '1分', '3分微糖', '5分半糖', '7分少糖', '正常'];
+    const DRINK_SUGARS = ['無糖', '1分', '3分', '5分', '7分', '正常'];
     const DRINK_ICES   = ['正常冰', '少冰', '微冰', '去冰', '溫', '熱'];
 
     // 4 大主題專屬代表性多元素預設示意圖（未傳圖時自動顯示）
@@ -1445,8 +1470,8 @@
       selectedPayMethod: 'LINE_PAY',
       draftQty: {},        // 當前買家選取的數量 { item_id: qty }
       draftOptions: {},    // 飲料糖冰選項 { item_id: { sugar, ice } }
-      editingGroup: null,  // 團長正在編輯/新建的團購表單
-      expandedAdv: {},     // 團長編輯頁各品項進階設定展開狀態
+      editingGroup: null,  // 團主正在編輯/新建的團購表單
+      expandedAdv: {},     // 團主編輯頁各品項進階設定展開狀態
       presetTargetIdx: -1, // 範例圖庫要套用的品項索引
     };
 
@@ -1468,8 +1493,8 @@
             { line_user_id: 'U_HOST_COLLEAGUE_01', display_name: '同事小美（偶爾開團）', role: 'HOST', active: true, added_at: '2026-12-10' },
           ],
           settings: {
-            default_bank_info: '(822) 1234-5678-9012（團長 Elvin）',
-            default_line_pay_info: 'LINE Pay 好友轉帳給團長 Elvin（手機 0912-345-678）',
+            default_bank_info: '(822) 1234-5678-9012（團主 Elvin）',
+            default_line_pay_info: 'LINE Pay 好友轉帳給團主 Elvin（手機 0912-345-678）',
             enable_ai_image: 'TRUE',
             enable_line_push: 'FALSE',
             line_group_id: '',
@@ -1698,7 +1723,7 @@
           state.draftQty[it.item_id] = (myOrder && myOrder.items[it.item_id]) ? Number(myOrder.items[it.item_id]) : 0;
           const savedOpt = (myOrder && myOrder.item_options && myOrder.item_options[it.item_id]) || {};
           state.draftOptions[it.item_id] = {
-            sugar: savedOpt.sugar || '3分微糖',
+            sugar: savedOpt.sugar || '3分',
             ice: savedOpt.ice || '微冰',
           };
         });
@@ -1713,7 +1738,7 @@
       if (!g || g.theme !== 'drink') return '';
       const opt = order && order.item_options && order.item_options[itemId];
       if (!opt || (!opt.sugar && !opt.ice)) return '';
-      return ` [${opt.sugar || ''}${opt.sugar && opt.ice ? '/' : ''}${opt.ice || ''}]`;
+      return ` (${opt.sugar || ''}${opt.sugar && opt.ice ? '/' : ''}${opt.ice || ''})`;
     }
 
     function getGroupBankParts(g) {
@@ -1762,19 +1787,19 @@
       applyTheme(activeTheme);
       const themeIcon = (THEME_PRESETS[activeTheme] || THEME_PRESETS.fruit).icon;
 
-      // Header（買家主題色 vs 團長深藍控制台語境分離）
+      // Header（買家主題色 vs 團主深藍控制台語境分離）
       const headerEl = document.getElementById('topHeader');
       headerEl.classList.toggle('admin-mode', state.adminMode);
       const titleEl = document.getElementById('headerTitle');
       if (state.adminMode) {
-        titleEl.innerHTML = ICONS.gear + ' 團長控制台';
+        titleEl.innerHTML = ICONS.gear + ' 團主控制台';
       } else {
         titleEl.textContent = g ? (themeIcon + ' ' + g.title) : '🍓 目前尚無進行中團購';
       }
       const adminBtn = document.getElementById('btnAdminToggle');
       adminBtn.classList.toggle('hidden', !canAnyManage);
       adminBtn.classList.toggle('active', state.adminMode);
-      adminBtn.innerHTML = state.adminMode ? (ICONS.back + ' 回買家頁') : (ICONS.gear + ' 團長管理');
+      adminBtn.innerHTML = state.adminMode ? (ICONS.back + ' 回買家頁') : (ICONS.gear + ' 團主管理');
 
       // 多團切換膠囊（超過 1 團才顯示，每團自動帶類別小圖示）
       const switcher = document.getElementById('groupSwitcher');
@@ -1952,19 +1977,23 @@
              <button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">查看照片與完整說明 ▸</button>`
           : (it.image_url ? `<button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">放大看照片 ▸</button>` : '');
 
-        // 飲料模式糖度與冰度一鍵膠囊（漸進揭露：數量 > 0 才展開）
+        // 飲料模式糖度與冰度一鍵膠囊（漸進揭露：數量 > 0 才展開，對稱 6 格／3×2 格）
         let drinkOptHtml = '';
         if (g.theme === 'drink' && myDraft > 0) {
-          const curOpt = state.draftOptions[it.item_id] || { sugar: '3分微糖', ice: '微冰' };
+          const curOpt = state.draftOptions[it.item_id] || { sugar: '3分', ice: '微冰' };
           drinkOptHtml = `
             <div class="drink-pills-wrap">
               <div class="pill-row">
                 <span class="pill-row-label">甜度</span>
-                ${DRINK_SUGARS.map(s => `<button type="button" class="opt-pill ${curOpt.sugar === s ? 'active' : ''}" ${g.is_locked ? 'disabled' : ''} onclick="setDrinkOption('${it.item_id}', 'sugar', '${s}')">${s}</button>`).join('')}
+                <div class="pill-grid">
+                  ${DRINK_SUGARS.map(s => `<button type="button" class="opt-pill ${curOpt.sugar === s ? 'active' : ''}" ${g.is_locked ? 'disabled' : ''} onclick="setDrinkOption('${it.item_id}', 'sugar', '${s}')">${s}</button>`).join('')}
+                </div>
               </div>
               <div class="pill-row">
                 <span class="pill-row-label">冰熱</span>
-                ${DRINK_ICES.map(ic => `<button type="button" class="opt-pill ${curOpt.ice === ic ? 'active' : ''}" ${g.is_locked ? 'disabled' : ''} onclick="setDrinkOption('${it.item_id}', 'ice', '${ic}')">${ic}</button>`).join('')}
+                <div class="pill-grid">
+                  ${DRINK_ICES.map(ic => `<button type="button" class="opt-pill ${curOpt.ice === ic ? 'active' : ''}" ${g.is_locked ? 'disabled' : ''} onclick="setDrinkOption('${it.item_id}', 'ice', '${ic}')">${ic}</button>`).join('')}
+                </div>
               </div>
             </div>`;
         }
@@ -2109,9 +2138,9 @@
       }).join('');
 
       const statusBadge = myOrder.is_paid
-        ? '<span class="badge badge-green">✅ 團長已確認收款</span>'
+        ? '<span class="badge badge-green">✅ 團主已確認收款</span>'
         : (myOrder.payment_method !== 'UNPAID'
-          ? '<span class="badge badge-orange">⏳ 已回報，待團長確認</span>'
+          ? '<span class="badge badge-orange">⏳ 已回報，待團主確認</span>'
           : '<span class="badge badge-warn">尚未回報付款</span>');
 
       const allowLinePay = g.enable_line_pay !== false;
@@ -2127,12 +2156,13 @@
 
       let detailBoxHtml = '';
       if (pm === 'LINE_PAY' && allowLinePay) {
+        const lpText = g.line_pay_info || '請 LINE Pay 給團主，轉帳後請勾選確認';
         detailBoxHtml = `
           <label class="linepay-check-card">
             <input type="checkbox" ${isLinePayChecked ? 'checked' : ''} onchange="toggleLinePayCheckbox(this.checked)" />
             <div>
-              <div style="font-size:14px;font-weight:900;color:#166534;">請 LINE Pay 給團主（轉帳後勾選此處）</div>
-              <div style="font-size:11px;color:#3F6B4E;">勾選即自動回報「已 LINE Pay 給團主」，結團後仍可隨時取消或重新打勾</div>
+              <div style="font-size:14px;font-weight:900;color:#166534;">${escapeHtml(lpText)}</div>
+              <div style="font-size:11px;color:#3F6B4E;margin-top:2px;">勾選即自動回報「已 LINE Pay 給團主」，結團後仍可隨時取消或重新打勾</div>
             </div>
           </label>`;
       } else if (pm === 'TRANSFER') {
@@ -2145,7 +2175,7 @@
               </div>
               <div style="min-width:0;">
                 <div style="font-size:11px;color:var(--muted);font-weight:700;">匯款帳號</div>
-                <div style="font-size:15px;font-weight:900;word-break:break-all;">${escapeHtml(bankParts.account || '請洽團長')}</div>
+                <div style="font-size:15px;font-weight:900;word-break:break-all;">${escapeHtml(bankParts.account || '請洽團主')}</div>
               </div>
               <button class="btn btn-primary btn-sm" onclick="copyText('${escapeJs(bankParts.account || '')}', '已複製匯款帳號')">複製</button>
             </div>
@@ -2164,8 +2194,8 @@
       }
 
       const encourageText = allowLinePay
-        ? '💡 推薦優先使用「LINE Pay」或「銀行匯款」，免找零且團長對帳最快速！'
-        : '💡 推薦優先使用「銀行匯款」，免找零且團長對帳最快速！';
+        ? '💡 推薦優先使用「LINE Pay」或「銀行匯款」，免找零且團主對帳最快速！'
+        : '💡 推薦優先使用「銀行匯款」，免找零且團主對帳最快速！';
 
       wrap.innerHTML = `
         <div class="card">
@@ -2209,7 +2239,7 @@
     }
 
     // ============================================================
-    // 7. 團長管理與主管理者權限畫面
+    // 7. 團主管理與主管理者權限畫面
     // ============================================================
     function renderAdminView(g) {
       const isSuper = state.user.role === 'SUPER_ADMIN';
@@ -2337,7 +2367,7 @@
             <button class="btn btn-outline btn-sm" onclick="copyGroupBillingText()">📢 預覽群組對帳文</button>
             <button class="btn btn-danger btn-sm" onclick="copyUnpaidText()">💸 預覽未付款名單</button>
             <button class="btn btn-outline btn-sm" onclick="copyBoxReminderText()">📣 複製湊單提醒</button>
-            <button class="btn btn-accent btn-sm" style="grid-column:1 / -1;" onclick="openProxyModal()">➕ 團長代客加單</button>
+            <button class="btn btn-accent btn-sm" style="grid-column:1 / -1;" onclick="openProxyModal()">➕ 團主代客加單</button>
           </div>
         </div>
 
@@ -2524,12 +2554,17 @@
 
           <div class="pay-section-box" style="background:#F3FBF6;border-color:#C3E6CE;">
             <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:700;cursor:pointer;">
-              <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:#06C755;" ${eg.enable_line_pay !== false ? 'checked' : ''} onchange="state.editingGroup.enable_line_pay=this.checked" />
+              <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:#06C755;" ${eg.enable_line_pay !== false ? 'checked' : ''} onchange="state.editingGroup.enable_line_pay=this.checked; renderAdminGroupEditor(getActiveGroup())" />
               <span>
                 <span class="linepay-badge" style="margin-right:6px;">LINE Pay</span> 開放 LINE Pay 收款
-                <div style="font-size:11px;font-weight:400;color:#3F6B4E;margin-top:3px;">勾選後，買家付款頁才會顯示「請 LINE Pay 給團主」勾選選項</div>
+                <div style="font-size:11px;font-weight:400;color:#3F6B4E;margin-top:3px;">勾選後，買家付款頁才會顯示 LINE Pay 選項</div>
               </span>
             </label>
+            ${eg.enable_line_pay !== false ? `
+              <div class="field" style="margin-top:8px;">
+                <label>LINE Pay 顯示說明（可手動修改）</label>
+                <input value="${escapeHtml(eg.line_pay_info || '請 LINE Pay 給團主，轉帳後請勾選確認')}" oninput="state.editingGroup.line_pay_info=this.value" placeholder="請 LINE Pay 給團主，轉帳後請勾選確認" />
+              </div>` : ''}
           </div>
 
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:8px 0 12px;">
@@ -2561,6 +2596,18 @@
           </button>
         </div>
       `).join('');
+
+      const archivedHtml = (panel.archivedGroups || []).map(ag => {
+        const ic = (THEME_PRESETS[ag.theme] || THEME_PRESETS.fruit).icon;
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;gap:8px;">
+            <div>
+              <strong>${ic} ${escapeHtml(ag.title)}</strong>
+              <div style="font-size:11px;color:var(--muted);">開團：${escapeHtml(ag.host_name || '')}｜${formatShortTime(ag.deadline)}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="restoreArchivedGroup('${escapeJs(ag.group_id)}')">↩️ 還原顯示</button>
+          </div>`;
+      }).join('');
 
       document.getElementById('adminPaneSuper').innerHTML = `
         <div class="card">
@@ -2610,6 +2657,12 @@
           </div>
           <button class="btn btn-primary btn-block" onclick="saveSuperSettings()">儲存系統設定</button>
         </div>
+
+        <div class="card">
+          <div class="card-title"><span>🗄️ 歷史封存團購（資料永久保留・防誤刪還原）</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">所有封存下架的團購都完整保留於 Google Sheets；若其他團主不小心誤按封存，點一下即可原地還原！</div>
+          ${archivedHtml || '<div style="font-size:12px;color:var(--muted);">目前沒有已封存的歷史團購</div>'}
+        </div>
       `;
     }
 
@@ -2648,7 +2701,7 @@
       document.getElementById('loadingOverlay').classList.remove('open');
     }
 
-    // 0ms 秒切團長模式：不再於切換畫面前卡住等 adminGetPanel
+    // 0ms 秒切團主模式：不再於切換畫面前卡住等 adminGetPanel
     function toggleAdminMode() {
       state.adminMode = !state.adminMode;
       state.editingGroup = null;
@@ -2675,7 +2728,7 @@
     }
 
     function setDrinkOption(itemId, key, val) {
-      if (!state.draftOptions[itemId]) state.draftOptions[itemId] = { sugar: '3分微糖', ice: '微冰' };
+      if (!state.draftOptions[itemId]) state.draftOptions[itemId] = { sugar: '3分', ice: '微冰' };
       state.draftOptions[itemId][key] = val;
       renderOrderView(getActiveGroup());
     }
@@ -2695,10 +2748,23 @@
       const g = getActiveGroup();
       if (!g) return;
       document.getElementById('deleteGroupWarnText').innerHTML =
-        `刪除後將清空「<strong>${escapeHtml(g.title)}</strong>」的所有品項與買家訂單顯示（共 ${g.orders.length} 筆訂單），此動作無法從前台復原！`;
+        `封存後「<strong>${escapeHtml(g.title)}</strong>」（共 ${g.orders.length} 筆訂單）將立即從買家與進行中清單下架。<br><br>✅ <strong>底層資料不會被刪除</strong>，將完整留存於 Google Sheets，主管理者隨時可於「權限設定 → 歷史封存團購」一鍵還原。`;
       document.getElementById('deleteConfirmCheck').checked = false;
       document.getElementById('btnConfirmDeleteGroup').disabled = true;
       document.getElementById('deleteGroupModal').classList.add('open');
+    }
+
+    async function restoreArchivedGroup(groupId) {
+      if (!confirm('確定要還原此封存團購至前台嗎？（將以「已結單」狀態恢復顯示，如需接單可再按重新開放）')) return;
+      if (IS_DEMO) { showToast('✅ Demo 模式已還原'); return; }
+      showLoading('正在還原歷史團購...');
+      try {
+        const res = await apiCall('hostToggleStatus', { groupId, subType: 'groupStatus', status: 'CLOSED' });
+        if (res && res.bootstrap) applyBootstrapData(res.bootstrap, true);
+        else await refreshFromServer();
+        showToast('↩️ 已成功還原團購與所有訂單資料！');
+      } catch (e) { showToast('❌ ' + e.message); }
+      finally { hideLoading(); }
     }
 
     async function executeDeleteGroup() {
@@ -2946,7 +3012,7 @@
           my.payment_method = method;
           my.bank_last5 = (method === 'TRANSFER' || method === 'LINE_PAY') ? last5 : '';
         }
-        showToast('✅ 已回報付款狀態給團長');
+        showToast('✅ 已回報付款狀態給團主');
         renderPaymentView(g);
         return;
       }
@@ -2957,7 +3023,7 @@
       } catch (e) { showToast('❌ ' + e.message); }
     }
 
-    // 團長開團編輯動作（水果／甜點／零食／飲料預設 3 個空白品項）
+    // 團主開團編輯動作（水果／甜點／零食／飲料預設 3 個空白品項）
     function makeBlankItem() {
       return { item_id: '', name: '', spec: '', description: '', price: 0, limit_qty: 0, min_qty: 0, box_multiple: 0, image_url: '' };
     }
@@ -3341,7 +3407,7 @@
       finally { hideLoading(); }
     }
 
-    // 團長代客下單
+    // 團主代客下單
     function openProxyModal() {
       const g = getActiveGroup();
       document.getElementById('proxyName').value = '';
@@ -3372,7 +3438,7 @@
           order_id: 'OP_' + Date.now(),
           group_id: g.group_id,
           line_user_id: 'PROXY_' + Date.now(),
-          line_name: '團長代客',
+          line_name: '團主代客',
           real_name: realName,
           note: note,
           items: items,
@@ -3500,7 +3566,7 @@
           g.orders.forEach(o => {
             const oq = Number(o.items[it.item_id]) || 0;
             if (oq > 0) {
-              const key = formatItemOptLabel(g, o, it.item_id) || ' [標準]';
+              const key = formatItemOptLabel(g, o, it.item_id) || ' (標準)';
               breakdown[key] = (breakdown[key] || 0) + oq;
             }
           });
@@ -3524,7 +3590,7 @@
         ...(g.pickup_info ? [`📍 預計到貨／取貨：${g.pickup_info}`] : []),
         '━━━━━━━━━━',
         '【付款方式】',
-        ...(g.enable_line_pay !== false ? ['• LINE Pay：請直接 LINE Pay 給團主，轉帳後記得到連結勾選「已 LINE Pay」'] : []),
+        ...(g.enable_line_pay !== false ? ['• LINE Pay：' + (g.line_pay_info || '請 LINE Pay 給團主，轉帳後請勾選確認')] : []),
         ...(bank.code || bank.account ? [`• 銀行匯款：(${bank.code}) ${bank.account}（匯款後請到連結填寫後五碼）`] : []),
         '━━━━━━━━━━',
         '【每人應付金額】',
