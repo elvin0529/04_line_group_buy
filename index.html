@@ -11,76 +11,77 @@
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root {
-      --bg: #FAF7F2;
-      --bg-pattern: radial-gradient(circle at 90% 4%, rgba(232, 122, 62, 0.11) 0%, transparent 40%), radial-gradient(circle at 8% 18%, rgba(46, 111, 64, 0.08) 0%, transparent 35%);
+      /* 預設：水果 — 暖陽蜜桃橘（告別冷深綠） */
+      --bg: #FFF9F2;
+      --bg-pattern: radial-gradient(circle at 92% 4%, rgba(242, 166, 90, 0.22) 0%, transparent 44%), radial-gradient(circle at 8% 20%, rgba(217, 93, 57, 0.09) 0%, transparent 38%);
       --surface: #FFFFFF;
-      --primary: #2E6F40;
-      --primary-light: #EAF4EC;
-      --primary-dark: #21522F;
-      --accent: #E87A3E;
-      --accent-light: #FFF1E8;
-      --banner-bg: linear-gradient(135deg, #FFF5EC 0%, #FFEBD9 100%);
-      --banner-border: #F6D2B8;
-      --danger: #D64545;
+      --primary: #D95D39;
+      --primary-light: #FFF0E8;
+      --primary-dark: #A63D1F;
+      --accent: #E88735;
+      --accent-light: #FFF3E0;
+      --banner-bg: linear-gradient(135deg, #FFF4E6 0%, #FFE5CC 100%);
+      --banner-border: #F5CBA7;
+      --danger: #C9332B;
       --danger-light: #FDECEC;
-      --warning: #C98212;
+      --warning: #B87309;
       --warning-light: #FFF7E0;
-      --navy: #243B53;
-      --text: #2A2E2B;
-      --muted: #6E7771;
-      --border: #E8E2D8;
+      --navy: #3B2820;
+      --text: #2F241F;
+      --muted: #6E5D55;
+      --border: #EFE2D6;
       --radius: 16px;
-      --shadow: 0 4px 16px rgba(46, 111, 64, 0.06);
+      --shadow: 0 4px 16px rgba(166, 61, 31, 0.06);
     }
 
-    /* 5 款團購主題樣板 */
+    /* 5 款溫暖陽光主題樣板 ＋ 微淡不搶戲背景紋理 */
     body[data-theme="dessert"] {
-      --bg: #FDF7F6;
-      --bg-pattern: radial-gradient(circle at 88% 5%, rgba(184, 74, 98, 0.12) 0%, transparent 42%), radial-gradient(circle at 10% 22%, rgba(212, 138, 71, 0.1) 0%, transparent 36%);
-      --primary: #B84A62;
-      --primary-light: #FCEEF1;
-      --primary-dark: #8C3146;
-      --accent: #D48A47;
+      --bg: #FFF6F5;
+      --bg-pattern: radial-gradient(rgba(209, 91, 111, 0.12) 1.2px, transparent 1.2px), radial-gradient(circle at 88% 5%, rgba(232, 168, 100, 0.18) 0%, transparent 44%);
+      --primary: #D15B6F;
+      --primary-light: #FDEEF1;
+      --primary-dark: #9E384B;
+      --accent: #E59650;
       --accent-light: #FFF3E5;
-      --banner-bg: linear-gradient(135deg, #FFF0F3 0%, #FDE2E7 100%);
-      --banner-border: #F2C2CC;
-      --border: #EFE0E2;
+      --banner-bg: linear-gradient(135deg, #FFF0F2 0%, #FDE0E6 100%);
+      --banner-border: #F2C0CB;
+      --border: #F0DEE2;
     }
     body[data-theme="snack"] {
-      --bg: #FCF8EE;
-      --bg-pattern: radial-gradient(circle at 90% 6%, rgba(224, 142, 43, 0.14) 0%, transparent 42%), radial-gradient(circle at 8% 20%, rgba(140, 83, 39, 0.08) 0%, transparent 36%);
-      --primary: #8C5327;
-      --primary-light: #F7ECE1;
-      --primary-dark: #633817;
-      --accent: #E08E2B;
-      --accent-light: #FFF3DF;
-      --banner-bg: linear-gradient(135deg, #FFF6E5 0%, #FCE8C5 100%);
-      --banner-border: #EED09D;
-      --border: #EBE0CC;
+      --bg: #FFFBF0;
+      --bg-pattern: radial-gradient(rgba(234, 160, 60, 0.15) 1.3px, transparent 1.3px), radial-gradient(circle at 90% 6%, rgba(234, 160, 60, 0.2) 0%, transparent 44%);
+      --primary: #C26D27;
+      --primary-light: #FDF1E2;
+      --primary-dark: #8C4712;
+      --accent: #EAA03C;
+      --accent-light: #FFF5E0;
+      --banner-bg: linear-gradient(135deg, #FFF6E0 0%, #FDE8BD 100%);
+      --banner-border: #EED096;
+      --border: #EDE0CA;
     }
     body[data-theme="drink"] {
-      --bg: #FBF7F1;
-      --bg-pattern: radial-gradient(circle at 90% 5%, rgba(166, 106, 56, 0.13) 0%, transparent 42%), radial-gradient(circle at 8% 22%, rgba(74, 124, 89, 0.1) 0%, transparent 36%);
-      --primary: #7B4F2B;
-      --primary-light: #F5ECE3;
-      --primary-dark: #543318;
-      --accent: #3F7D58;
-      --accent-light: #E8F4EC;
-      --banner-bg: linear-gradient(135deg, #FBF2E6 0%, #F3E2CC 100%);
-      --banner-border: #DFC3A2;
-      --border: #E8DCCE;
+      --bg: #FDF8F2;
+      --bg-pattern: radial-gradient(circle at 90% 5%, rgba(222, 136, 66, 0.18) 0%, transparent 44%), radial-gradient(circle at 10% 24%, rgba(156, 91, 43, 0.1) 0%, transparent 38%);
+      --primary: #9C5B2B;
+      --primary-light: #F7ECE2;
+      --primary-dark: #6E3B16;
+      --accent: #DE8842;
+      --accent-light: #FFF1E3;
+      --banner-bg: linear-gradient(135deg, #FBF1E6 0%, #F4DFC8 100%);
+      --banner-border: #E2C19E;
+      --border: #EADCCF;
     }
     body[data-theme="daily"] {
-      --bg: #F4F7FA;
-      --bg-pattern: radial-gradient(circle at 90% 5%, rgba(47, 93, 140, 0.11) 0%, transparent 42%), radial-gradient(circle at 10% 20%, rgba(77, 139, 116, 0.09) 0%, transparent 35%);
-      --primary: #2F5D8C;
-      --primary-light: #E8F1FA;
-      --primary-dark: #1F4164;
-      --accent: #4D8B74;
-      --accent-light: #E8F5F0;
-      --banner-bg: linear-gradient(135deg, #EDF5FC 0%, #DCEBF8 100%);
-      --banner-border: #BED8EF;
-      --border: #DCE4EC;
+      --bg: #FAF7F2;
+      --bg-pattern: radial-gradient(circle at 90% 5%, rgba(223, 180, 132, 0.22) 0%, transparent 42%), radial-gradient(circle at 10% 22%, rgba(181, 107, 69, 0.09) 0%, transparent 36%);
+      --primary: #B56B45;
+      --primary-light: #F8EDE6;
+      --primary-dark: #854727;
+      --accent: #D69658;
+      --accent-light: #FDF3E7;
+      --banner-bg: linear-gradient(135deg, #FAF1E8 0%, #F2E2D0 100%);
+      --banner-border: #E2CBB2;
+      --border: #EAE0D5;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -98,8 +99,9 @@
       margin: 0 auto;
       background-color: var(--bg);
       background-image: var(--bg-pattern);
+      background-size: 26px 26px, 100% 100%;
       position: relative;
-      padding-bottom: 96px;
+      padding-bottom: 108px;
       box-shadow: 0 0 32px rgba(0, 0, 0, 0.08);
       transition: background-color 0.25s ease;
     }
@@ -138,8 +140,39 @@
       transition: background-color 0.2s ease;
     }
     .top-header.admin-mode {
-      background: #1E3247;
-      border-bottom-color: #152536;
+      background: #3B2820;
+      border-bottom-color: #2A1C16;
+    }
+    .admin-utility-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 8px 14px 4px;
+      background: var(--bg);
+    }
+    .admin-util-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+    .admin-util-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .admin-util-btn.danger-outline {
+      border-color: #E6A19E;
+      color: var(--danger);
+      background: #FFF9F9;
     }
     .top-header.admin-mode .group-title { color: #FFFFFF; }
     .top-header.admin-mode .host-btn {
@@ -599,7 +632,7 @@
     }
     .box-bar-fill.almost { background: var(--accent); }
 
-    /* 底部懸浮結帳條（含手機底部安全區留白） */
+    /* 底部懸浮高對比總計條（白底暖金邊框 + 超醒目件數與大紅總價） */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -607,30 +640,80 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: #FFFFFF;
+      color: var(--text);
+      border-top: 2px solid #F3C28E;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       z-index: 30;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.14);
+      box-shadow: 0 -6px 24px rgba(166, 61, 31, 0.14);
     }
-    .footer-total { font-size: 15px; font-weight: 900; }
-    .footer-sub { font-size: 11px; opacity: 0.85; }
+    .footer-qty-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    .footer-total {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--danger);
+      line-height: 1.2;
+    }
+    .footer-sub { font-size: 11px; color: var(--muted); }
     .btn-submit {
-      background: var(--accent);
+      background: linear-gradient(135deg, #EB7D3C 0%, #D95D39 100%);
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 11px 20px;
-      font-size: 14px;
+      padding: 13px 22px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
       font-family: inherit;
+      box-shadow: 0 4px 12px rgba(217, 93, 57, 0.3);
+      white-space: nowrap;
     }
-    .btn-submit:disabled { background: #7D8B81; cursor: not-allowed; }
+    .btn-submit:disabled { background: #B8ABA4; box-shadow: none; cursor: not-allowed; }
+
+    /* 防連點置中 Loading 遮罩彈窗 */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 36, 31, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+    }
+    .loading-overlay.open { display: flex; }
+    .loading-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px 22px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.22);
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #F7E2D2;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* 通用按鈕 */
     .btn {
@@ -997,27 +1080,37 @@
         </button>
       </div>
 
-      <!-- ====== 團長／主管理者視圖 ====== -->
+      <!-- ====== 團長／主管理者視圖（編輯與開新團分離＋右上權限與刪除列） ====== -->
       <section id="viewAdmin" class="hidden">
+        <div id="adminUtilityRow" class="admin-utility-row" style="margin:-14px -14px 10px;">
+          <button id="adminTabSuper" class="admin-util-btn hidden" onclick="switchAdminTab('super')">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            權限設定
+          </button>
+          <button id="btnDeleteGroupTop" class="admin-util-btn danger-outline" onclick="openDeleteGroupModal()">
+            <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            刪除此團
+          </button>
+        </div>
         <div class="sub-tabs">
           <button id="adminTabReport" class="sub-tab active" onclick="switchAdminTab('report')">
             <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             報表＆收款
           </button>
-          <button id="adminTabGroup" class="sub-tab" onclick="switchAdminTab('group')">
+          <button id="adminTabEdit" class="sub-tab" onclick="switchAdminTab('edit')">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            編輯/開新團
+            編輯此團
           </button>
-          <button id="adminTabSuper" class="sub-tab hidden" onclick="switchAdminTab('super')">
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            權限設定
+          <button id="adminTabCreate" class="sub-tab" onclick="switchAdminTab('create')">
+            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            開新團購
           </button>
         </div>
 
         <!-- 管理子頁 1：結單報表與對帳 -->
         <div id="adminPaneReport"></div>
 
-        <!-- 管理子頁 2：開新團與編輯商品 -->
+        <!-- 管理子頁 2：編輯此團 / 開新團購 -->
         <div id="adminPaneGroup" class="hidden"></div>
 
         <!-- 管理子頁 3：主管理者權限與全域設定 -->
@@ -1025,13 +1118,13 @@
       </section>
     </main>
 
-    <!-- 底部懸浮總計條 -->
+    <!-- 底部懸浮高對比總計條 -->
     <footer id="stickyFooter" class="sticky-footer">
       <div>
-        <div id="footerSummary" class="footer-total">共 0 件｜$0</div>
-        <div id="footerHint" class="footer-sub">結單前可隨時修改數量</div>
+        <div id="footerQtyPill" class="footer-qty-pill">已選 0 件</div>
+        <div id="footerSummary" class="footer-total">總計 $0</div>
       </div>
-      <button id="btnSubmitOrder" class="btn-submit" onclick="submitMyOrder()">送出／修改訂單</button>
+      <button id="btnSubmitOrder" class="btn-submit" onclick="submitMyOrder()">送出訂單 →</button>
     </footer>
   </div>
 
@@ -1095,6 +1188,68 @@
         <button class="btn btn-outline btn-sm" onclick="closeModal('catalogModal')">✕</button>
       </div>
       <div id="catalogList"></div>
+    </div>
+  </div>
+
+  <!-- 雙重確認刪除團購彈窗 -->
+  <div id="deleteGroupModal" class="modal-backdrop">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:38px;margin-bottom:6px;">⚠️</div>
+      <h3 style="margin:0 0 8px;color:var(--danger);font-size:18px;">確定要刪除此團購嗎？</h3>
+      <div id="deleteGroupWarnText" style="background:var(--danger-light);color:#8E1F1A;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:12px;text-align:left;"></div>
+      <label style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:900;margin-bottom:14px;cursor:pointer;">
+        <input id="deleteConfirmCheck" type="checkbox" style="width:18px;height:18px;accent-color:var(--danger);" onchange="document.getElementById('btnConfirmDeleteGroup').disabled = !this.checked" />
+        我確認要清空並刪除此團
+      </label>
+      <div class="input-grid">
+        <button class="btn btn-outline" onclick="closeModal('deleteGroupModal')">取消</button>
+        <button id="btnConfirmDeleteGroup" class="btn" style="background:var(--danger);color:#fff;" disabled onclick="executeDeleteGroup()">確認永久刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 匯出文字預覽＆修改複製彈窗 -->
+  <div id="textPreviewModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-title">
+        <span id="textPreviewTitle">📋 預覽內容</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('textPreviewModal')">✕</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">您可以先微調下方文字，再點「一鍵複製」貼到 LINE 群組：</div>
+      <textarea id="textPreviewArea" rows="10" style="width:100%;padding:10px;border:1px solid #D5CEC2;border-radius:12px;font-size:13px;line-height:1.6;font-family:inherit;background:var(--bg);"></textarea>
+      <div class="input-grid" style="margin-top:12px;">
+        <button class="btn btn-outline" onclick="closeModal('textPreviewModal')">關閉</button>
+        <button class="btn btn-primary" onclick="copyFromPreviewModal()">📋 一鍵複製文字</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 對帳長圖預覽＆下載彈窗 -->
+  <div id="imgPreviewModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>🖼️ 對帳長圖預覽</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('imgPreviewModal')">✕</button>
+      </div>
+      <div style="max-height:52vh;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:#fff;margin-bottom:8px;">
+        <img id="imgPreviewEl" src="" alt="對帳長圖" style="width:100%;display:block;" />
+      </div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">
+        💡 若在 LINE 內無法直接下載，請直接<strong>長按上方圖片</strong>即可儲存至手機相簿！
+      </div>
+      <div class="input-grid">
+        <button class="btn btn-outline" onclick="closeModal('imgPreviewModal')">關閉</button>
+        <button class="btn btn-primary" onclick="downloadPreviewImage()">💾 儲存對帳長圖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 置中防連點 Loading 彈窗 -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div id="loadingTitle" style="font-size:16px;font-weight:900;color:var(--text);margin-bottom:6px;">正在處理中，請稍候...</div>
+      <div id="loadingSub" style="font-size:12px;color:var(--muted);">資料同步至雲端中，請勿重複點擊或關閉畫面</div>
     </div>
   </div>
 
@@ -1251,9 +1406,10 @@
         aiImageEnabled: true,
         aiImageSize: '512px',
         defaultBankCode: '822',
-        defaultBankAccount: '1234-5678-9012',
-        defaultBankInfo: '(822) 1234-5678-9012',
-        defaultLinePayInfo: '已 LINE Pay 給團長',
+        defaultBankAccount: '123456789012',
+        defaultBankInfo: '(822) 123456789012',
+        defaultEnableLinePay: true,
+        defaultLinePayInfo: '請 LINE Pay 給團主',
       },
       groups: [],
       catalog: [],
@@ -1308,9 +1464,10 @@
             is_locked: false,
             free_shipping_target: 30,
             bank_code: '822',
-            bank_account: '1234-5678-9012',
-            bank_info: '(822) 1234-5678-9012',
-            line_pay_info: '已 LINE Pay 給團長',
+            bank_account: '123456789012',
+            bank_info: '(822) 123456789012',
+            enable_line_pay: true,
+            line_pay_info: '請 LINE Pay 給團主',
             pickup_info: '預計週四 16:00 到貨｜3F 茶水間領取',
             theme: 'fruit',
             auto_lock: true,
@@ -1339,9 +1496,10 @@
             is_locked: false,
             free_shipping_target: 15,
             bank_code: '004',
-            bank_account: '9876-5432-1098',
-            bank_info: '(004) 9876-5432-1098',
-            line_pay_info: '已 LINE Pay 給團長',
+            bank_account: '987654321098',
+            bank_info: '(004) 987654321098',
+            enable_line_pay: false,
+            line_pay_info: '請 LINE Pay 給團主',
             pickup_info: '預計週五下午到貨｜小美座位領取',
             theme: 'dessert',
             auto_lock: true,
@@ -1394,6 +1552,11 @@
           state.user.userId = fallbackId;
           state.user.displayName = localStorage.getItem('gb_name') || '訪客';
         }
+        // 優先從本機快取 0.1 秒秒開上次畫面，背景無縫同步最新資料
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && cached.groups) applyBootstrapData(cached, false);
+        } catch (_) {}
         await refreshFromServer();
         startCountdownTicker();
       } catch (err) {
@@ -1435,19 +1598,30 @@
       return json.data;
     }
 
-    async function refreshFromServer() {
-      const targetGroupId = urlParams.get('group') || state.activeGroupId || '';
-      const data = await apiCall('bootstrap', { groupId: targetGroupId });
-      state.user.realName = data.user.realName || localStorage.getItem('gb_real_name') || '';
-      state.user.role = data.user.role;
-      state.features = data.features;
+    const CACHE_KEY = 'gb_bootstrap_cache_v6';
+
+    function applyBootstrapData(data, saveToCache) {
+      if (!data) return;
+      state.user.realName = (data.user && data.user.realName) || localStorage.getItem('gb_real_name') || '';
+      if (data.user && data.user.role) state.user.role = data.user.role;
+      if (data.features) state.features = data.features;
       state.groups = data.groups || [];
       state.catalog = data.catalog || [];
+      if (data.adminPanel) state.adminPanel = data.adminPanel;
       if (!state.groups.some(g => g.group_id === state.activeGroupId)) {
         state.activeGroupId = state.groups[0] ? state.groups[0].group_id : '';
       }
+      if (saveToCache) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+      }
       syncDraftFromCurrentOrder();
       renderAll();
+    }
+
+    async function refreshFromServer() {
+      const targetGroupId = urlParams.get('group') || state.activeGroupId || '';
+      const data = await apiCall('bootstrap', { groupId: targetGroupId });
+      applyBootstrapData(data, true);
     }
 
     // ============================================================
@@ -1559,7 +1733,7 @@
     function renderAll() {
       const g = getActiveGroup();
       const canAnyManage = state.user.role === 'SUPER_ADMIN' || state.user.role === 'HOST';
-      const activeTheme = (state.adminMode && state.adminTab === 'group' && state.editingGroup)
+      const activeTheme = (state.adminMode && (state.adminTab === 'edit' || state.adminTab === 'create') && state.editingGroup)
         ? (state.editingGroup.theme || 'fruit')
         : (g ? (g.theme || 'fruit') : 'fruit');
       applyTheme(activeTheme);
@@ -1672,7 +1846,7 @@
         }
         if (it.box_multiple >= 2 && cur > 0 && cur % it.box_multiple === it.box_multiple - 1) {
           const nextBox = Math.floor(cur / it.box_multiple) + 1;
-          almostAlerts.push(`🔥「${it.name} ${it.spec}」目前 ${cur} 件，只差 1 件就能成第 ${nextBox} 箱！`);
+          almostAlerts.push(`🔥「${it.name} ${it.spec}」目前 ${cur} 件，還差 1 件滿第 ${nextBox} 單（每滿 ${it.box_multiple} 件成單）！`);
         }
       });
       const alertEl = document.getElementById('boxAlertBanner');
@@ -1731,13 +1905,13 @@
           const barPct = rem === 0 && projectedTotal > 0 ? 100 : Math.round((rem / m) * 100);
           const isAlmost = need === 1;
           const statusText = rem === 0 && projectedTotal > 0
-            ? `✅ 已滿 ${fullBoxes} 箱（${projectedTotal} 件）`
-            : `📦 第 ${fullBoxes + 1} 箱湊單：${rem}/${m}（${isAlmost ? '🔥 差 1 件成箱！' : '差 ' + need + ' 件成箱'}）`;
+            ? `✅ 已滿 ${fullBoxes} 單（${projectedTotal} 件）`
+            : `📦 第 ${fullBoxes + 1} 單湊單：${rem}/${m}（${isAlmost ? '🔥 還差 1 件成單！' : '差 ' + need + ' 件成單'}）`;
           boxHtml += `
             <div class="box-meter">
               <div class="box-meter-top">
                 <span style="color:${isAlmost ? '#C25318' : 'var(--primary-dark)'}">${statusText}</span>
-                <span class="badge badge-green">每 ${m} 件成箱</span>
+                <span class="badge badge-green">每滿 ${m} 件成單</span>
               </div>
               <div class="box-bar-bg">
                 <div class="box-bar-fill ${isAlmost ? 'almost' : ''}" style="width:${barPct}%"></div>
@@ -1809,16 +1983,18 @@
         qty += q;
         amt += q * it.price;
       });
-      document.getElementById('footerSummary').textContent = `共 ${qty} 件｜$${amt.toLocaleString()}`;
+      const unit = g.theme === 'drink' ? '杯' : '件';
+      document.getElementById('footerQtyPill').textContent = `已選 ${qty} ${unit}`;
+      document.getElementById('footerSummary').textContent = `總計 $${amt.toLocaleString()}`;
       const myOrder = getMyOrder(g);
       const btn = document.getElementById('btnSubmitOrder');
       btn.disabled = g.is_locked;
       if (g.is_locked) {
         btn.textContent = '已結單鎖定';
       } else if (myOrder) {
-        btn.textContent = qty === 0 ? '取消我的訂單' : '更新我的訂單';
+        btn.textContent = qty === 0 ? '取消我的訂單' : '更新訂單 →';
       } else {
-        btn.textContent = '送出訂單';
+        btn.textContent = '送出訂單 →';
       }
     }
 
@@ -1913,34 +2089,38 @@
           ? '<span class="badge badge-orange">⏳ 已回報，待團長確認</span>'
           : '<span class="badge badge-warn">尚未回報付款</span>');
 
+      const allowLinePay = g.enable_line_pay !== false;
       if (myOrder.payment_method && myOrder.payment_method !== 'UNPAID') {
         state.selectedPayMethod = myOrder.payment_method;
       }
-      const pm = state.selectedPayMethod || 'LINE_PAY';
+      if (!allowLinePay && state.selectedPayMethod === 'LINE_PAY') {
+        state.selectedPayMethod = 'TRANSFER';
+      }
+      const pm = state.selectedPayMethod || (allowLinePay ? 'LINE_PAY' : 'TRANSFER');
       const bankParts = getGroupBankParts(g);
       const isLinePayChecked = myOrder.payment_method === 'LINE_PAY';
 
       let detailBoxHtml = '';
-      if (pm === 'LINE_PAY') {
+      if (pm === 'LINE_PAY' && allowLinePay) {
         detailBoxHtml = `
           <label class="linepay-check-card">
             <input type="checkbox" ${isLinePayChecked ? 'checked' : ''} onchange="toggleLinePayCheckbox(this.checked)" />
             <div>
-              <div style="font-size:14px;font-weight:900;color:#166534;">已 LINE Pay 給團長</div>
-              <div style="font-size:11px;color:#3F6B4E;">勾選即自動回報，結團後仍可隨時取消或重新打勾</div>
+              <div style="font-size:14px;font-weight:900;color:#166534;">請 LINE Pay 給團主（轉帳後勾選此處）</div>
+              <div style="font-size:11px;color:#3F6B4E;">勾選即自動回報「已 LINE Pay 給團主」，結團後仍可隨時取消或重新打勾</div>
             </div>
           </label>`;
       } else if (pm === 'TRANSFER') {
         detailBoxHtml = `
           <div style="background:var(--bg);padding:11px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);">
-            <div style="display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;">
+            <div style="display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;">
               <div>
                 <div style="font-size:11px;color:var(--muted);font-weight:700;">銀行代碼</div>
-                <div style="font-size:15px;font-weight:900;color:var(--navy);">${escapeHtml(bankParts.code || '—')}</div>
+                <div style="font-size:16px;font-weight:900;color:var(--navy);">${escapeHtml(bankParts.code || '—')}</div>
               </div>
               <div style="min-width:0;">
                 <div style="font-size:11px;color:var(--muted);font-weight:700;">匯款帳號</div>
-                <div style="font-size:14px;font-weight:900;word-break:break-all;">${escapeHtml(bankParts.account || '請洽團長')}</div>
+                <div style="font-size:15px;font-weight:900;word-break:break-all;">${escapeHtml(bankParts.account || '請洽團長')}</div>
               </div>
               <button class="btn btn-primary btn-sm" onclick="copyText('${escapeJs(bankParts.account || '')}', '已複製匯款帳號')">複製</button>
             </div>
@@ -1953,10 +2133,14 @@
       } else {
         detailBoxHtml = `
           <div style="background:var(--warning-light);color:#8A5704;padding:10px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;">
-            💵 選擇現金自取時，取貨當天請盡量自備剛好的零錢喔！若方便也歡迎改用 LINE Pay 或轉帳～
+            💵 選擇現金自取時，取貨當天請盡量自備剛好的零錢喔！${allowLinePay ? '若方便也歡迎改用 LINE Pay 或轉帳～' : '若方便也歡迎改用銀行匯款～'}
           </div>
           <button class="btn btn-accent btn-block" onclick="submitPaymentReport()">確認並回報現金自取</button>`;
       }
+
+      const encourageText = allowLinePay
+        ? '💡 推薦優先使用「LINE Pay」或「銀行匯款」，免找零且團長對帳最快速！'
+        : '💡 推薦優先使用「銀行匯款」，免找零且團長對帳最快速！';
 
       wrap.innerHTML = `
         <div class="card">
@@ -1974,14 +2158,15 @@
 
         <div class="card">
           <div class="card-title"><span>💳 選擇付款方式</span></div>
-          <div class="pay-encourage">💡 推薦優先使用「LINE Pay」或「銀行匯款」，免找零且團長對帳最快速！</div>
+          <div class="pay-encourage">${encourageText}</div>
 
-          <div class="pay-cards">
-            <button class="pay-card ${pm === 'LINE_PAY' ? 'active' : ''}" onclick="selectPayMethod('LINE_PAY')">
-              <span class="rec-tag">推薦</span>
-              <div style="font-size:22px;">💚</div>
-              <div style="font-size:12px;font-weight:900;margin-top:2px;">LINE Pay</div>
-            </button>
+          <div class="pay-cards" style="grid-template-columns:repeat(${allowLinePay ? 3 : 2}, 1fr);">
+            ${allowLinePay ? `
+              <button class="pay-card ${pm === 'LINE_PAY' ? 'active' : ''}" onclick="selectPayMethod('LINE_PAY')">
+                <span class="rec-tag">推薦</span>
+                <div style="font-size:22px;">💚</div>
+                <div style="font-size:12px;font-weight:900;margin-top:2px;">LINE Pay</div>
+              </button>` : ''}
             <button class="pay-card ${pm === 'TRANSFER' ? 'active' : ''}" onclick="selectPayMethod('TRANSFER')">
               <span class="rec-tag">推薦</span>
               <div style="font-size:22px;">🏦</div>
@@ -2004,16 +2189,20 @@
     function renderAdminView(g) {
       const isSuper = state.user.role === 'SUPER_ADMIN';
       document.getElementById('adminTabSuper').classList.toggle('hidden', !isSuper);
+      document.getElementById('btnDeleteGroupTop').classList.toggle('hidden', !g || !g.can_manage);
+
       document.getElementById('adminTabReport').classList.toggle('active', state.adminTab === 'report');
-      document.getElementById('adminTabGroup').classList.toggle('active', state.adminTab === 'group');
+      document.getElementById('adminTabEdit').classList.toggle('active', state.adminTab === 'edit');
+      document.getElementById('adminTabCreate').classList.toggle('active', state.adminTab === 'create');
       document.getElementById('adminTabSuper').classList.toggle('active', state.adminTab === 'super');
 
+      const isEditorTab = state.adminTab === 'edit' || state.adminTab === 'create';
       document.getElementById('adminPaneReport').classList.toggle('hidden', state.adminTab !== 'report');
-      document.getElementById('adminPaneGroup').classList.toggle('hidden', state.adminTab !== 'group');
+      document.getElementById('adminPaneGroup').classList.toggle('hidden', !isEditorTab);
       document.getElementById('adminPaneSuper').classList.toggle('hidden', state.adminTab !== 'super');
 
       if (state.adminTab === 'report') renderAdminReport(g);
-      if (state.adminTab === 'group') renderAdminGroupEditor(g);
+      if (isEditorTab) renderAdminGroupEditor(g);
       if (state.adminTab === 'super' && isSuper) renderSuperAdminPane();
     }
 
@@ -2112,20 +2301,18 @@
         <div class="card">
           <div class="card-title" style="flex-wrap:wrap;gap:6px;">
             <span>⚡ 快捷操作（${g.orders.length} 人・$${grandAmt.toLocaleString()}）</span>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm ${g.status === 'OPEN' ? 'btn-outline' : 'btn-primary'}" onclick="toggleGroupOpenClose()">
-                ${g.status === 'OPEN' ? '🔒 手動結單' : '🔓 重新開放'}
-              </button>
-              <button class="btn btn-sm btn-danger" onclick="deleteCurrentGroup()">${ICONS.trash} 刪除團購</button>
-            </div>
+            <button class="btn btn-sm ${g.status === 'OPEN' ? 'btn-outline' : 'btn-primary'}" onclick="toggleGroupOpenClose()">
+              ${g.status === 'OPEN' ? '🔒 手動結單' : '🔓 重新開放'}
+            </button>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button class="btn btn-primary btn-sm" onclick="exportReportImage()">🖼️ 存成對帳長圖</button>
-            <button class="btn btn-outline btn-sm" onclick="copyVendorText()">📋 複製叫貨單</button>
-            <button class="btn btn-outline btn-sm" onclick="copyGroupBillingText()">📢 複製群組對帳文</button>
-            <button class="btn btn-danger btn-sm" onclick="copyUnpaidText()">💸 複製未付款名單</button>
-            <button class="btn btn-accent btn-sm" onclick="openProxyModal()">➕ 團長代客加單</button>
-            <button class="btn btn-outline btn-sm" onclick="copyBoxReminderText()">📣 複製湊箱催單</button>
+            <button class="btn btn-primary btn-sm" onclick="exportReportImage()">🖼️ 預覽對帳長圖</button>
+            <button class="btn btn-primary btn-sm" style="background:#355C7D;" onclick="exportPickupExcel()">📊 匯出領貨簽名 Excel</button>
+            <button class="btn btn-outline btn-sm" onclick="copyVendorText()">📋 預覽叫貨單</button>
+            <button class="btn btn-outline btn-sm" onclick="copyGroupBillingText()">📢 預覽群組對帳文</button>
+            <button class="btn btn-danger btn-sm" onclick="copyUnpaidText()">💸 預覽未付款名單</button>
+            <button class="btn btn-outline btn-sm" onclick="copyBoxReminderText()">📣 複製湊單提醒</button>
+            <button class="btn btn-accent btn-sm" style="grid-column:1 / -1;" onclick="openProxyModal()">➕ 團長代客加單</button>
           </div>
         </div>
 
@@ -2165,11 +2352,21 @@
     }
 
     function renderAdminGroupEditor(g) {
-      if (!state.editingGroup) {
-        if (g && g.can_manage) {
-          state.editingGroup = JSON.parse(JSON.stringify(g));
-        } else {
+      if (state.adminTab === 'create') {
+        if (!state.editingGroup || state.editingGroup.group_id) {
           state.editingGroup = createBlankGroupDraft();
+        }
+      } else {
+        if (!g) {
+          document.getElementById('adminPaneGroup').innerHTML = '<div class="card">目前沒有進行中的團購，請點上方「➕ 開新團購」建立第一團！</div>';
+          return;
+        }
+        if (!g.can_manage) {
+          document.getElementById('adminPaneGroup').innerHTML = '<div class="card">您只能編輯自己開設的團購；如需開新團請點上方「➕ 開新團購」。</div>';
+          return;
+        }
+        if (!state.editingGroup || state.editingGroup.group_id !== g.group_id) {
+          state.editingGroup = JSON.parse(JSON.stringify(g));
         }
       }
       const eg = state.editingGroup;
@@ -2188,7 +2385,7 @@
         if (!isDrinkTheme && it.spec) ruleParts.push(it.spec);
         if (it.description) ruleParts.push('含說明');
         if (it.min_qty > 0) ruleParts.push(`滿${it.min_qty}成團`);
-        if (it.box_multiple >= 2) ruleParts.push(`每${it.box_multiple}成箱`);
+        if (it.box_multiple >= 2) ruleParts.push(`每滿${it.box_multiple}件成單`);
         if (it.limit_qty > 0) ruleParts.push(`限量${it.limit_qty}`);
         const advSummary = ruleParts.length ? ruleParts.join('・') : '無限制';
         const isAdvOpen = Boolean(state.expandedAdv[idx]);
@@ -2225,7 +2422,7 @@
             </div>
           ` : ''}
           <button type="button" class="adv-toggle" onclick="toggleAdvPanel(${idx})">
-            <span>${ICONS.sliders} 進階設定（${isDrinkTheme ? '說明 / 限量 / 成團倍數' : '規格 / 說明 / 限量 / 成團倍數'}）</span>
+            <span>${ICONS.sliders} 進階設定（${isDrinkTheme ? '說明 / 限量 / 成單條件' : '規格 / 說明 / 限量 / 成單條件'}）</span>
             <span style="font-size:11px;opacity:0.85;">${escapeHtml(advSummary)} ${isAdvOpen ? '▴' : '▾'}</span>
           </button>
           <div class="adv-panel ${isAdvOpen ? '' : 'hidden'}">
@@ -2237,7 +2434,7 @@
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
               <div class="field"><label>限量(0不限)</label><input type="number" min="0" value="${it.limit_qty || 0}" oninput="state.editingGroup.items[${idx}].limit_qty=Number(this.value)||0" /></div>
               <div class="field"><label>最低成團數</label><input type="number" min="0" value="${it.min_qty || 0}" oninput="state.editingGroup.items[${idx}].min_qty=Number(this.value)||0" placeholder="例:10" /></div>
-              <div class="field"><label>每箱倍數</label><input type="number" min="0" value="${it.box_multiple || 0}" oninput="state.editingGroup.items[${idx}].box_multiple=Number(this.value)||0" placeholder="例:4" /></div>
+              <div class="field"><label>每滿幾件成單</label><input type="number" min="0" value="${it.box_multiple || 0}" oninput="state.editingGroup.items[${idx}].box_multiple=Number(this.value)||0" placeholder="例:4" /></div>
             </div>
           </div>
         </div>`;
@@ -2253,14 +2450,11 @@
       document.getElementById('adminPaneGroup').innerHTML = `
         <div class="card">
           <div class="card-title" style="flex-wrap:wrap;gap:6px;">
-            <span>${eg.group_id ? '✏️ 編輯目前團購（改單價自動重算）' : '🆕 建立全新團購'}</span>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="openCloneGroupModal()">📋 複製舊團再開</button>
-              <button class="btn btn-outline btn-sm" onclick="startNewGroupDraft()">＋ 開空白新團</button>
-            </div>
+            <span>${eg.group_id ? '✏️ 編輯此團（改單價自動重算）' : '➕ 開啟全新團購'}</span>
+            ${!eg.group_id ? '<button class="btn btn-outline btn-sm" onclick="openCloneGroupModal()">📋 複製舊團再開</button>' : ''}
           </div>
           <div class="field" style="margin-bottom:8px;">
-            <label>🎨 選擇團購主題樣板（點擊即時預覽背景配色）</label>
+            <label>🎨 選擇團購主題樣板（點擊即時預覽暖陽配色）</label>
             <div class="theme-grid">${themeChipsHtml}</div>
           </div>
           <div class="field" style="margin-bottom:8px;">
@@ -2281,20 +2475,28 @@
               <input type="number" value="${eg.free_shipping_target || 0}" oninput="state.editingGroup.free_shipping_target=Number(this.value)||0" />
             </div>
           </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>💚 LINE Pay 收款資訊（推薦付款）</label>
-            <input value="${escapeHtml(eg.line_pay_info || '')}" oninput="state.editingGroup.line_pay_info=this.value" placeholder="例：LINE 好友轉帳給團長 Elvin" />
-          </div>
-          <div class="input-grid" style="margin-bottom:8px;">
-            <div class="field">
-              <label>🏦 銀行代碼</label>
-              <input value="${escapeHtml(eg.bank_code || '')}" oninput="state.editingGroup.bank_code=this.value" placeholder="例：822" />
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;">
+            <div style="font-size:12px;font-weight:900;color:var(--primary-dark);margin-bottom:8px;">收款方式設定</div>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;margin-bottom:10px;cursor:pointer;">
+              <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:var(--primary);" ${eg.enable_line_pay !== false ? 'checked' : ''} onchange="state.editingGroup.enable_line_pay=this.checked" />
+              <span>
+                開放 LINE Pay 收款
+                <div style="font-size:11px;font-weight:400;color:var(--muted);">勾選後，買家付款頁將顯示「請 LINE Pay 給團主」勾選框</div>
+              </span>
+            </label>
+            <div class="input-grid">
+              <div class="field">
+                <label>銀行代碼</label>
+                <input value="${escapeHtml(eg.bank_code || '')}" oninput="state.editingGroup.bank_code=this.value" placeholder="例：822" />
+              </div>
+              <div class="field">
+                <label>匯款帳號 (免加 -)</label>
+                <input value="${escapeHtml(eg.bank_account || '')}" oninput="state.editingGroup.bank_account=this.value" placeholder="例：123456789012" />
+              </div>
             </div>
-            <div class="field">
-              <label>🏦 匯款帳號</label>
-              <input value="${escapeHtml(eg.bank_account || '')}" oninput="state.editingGroup.bank_account=this.value" placeholder="例：1234-5678-9012" />
-            </div>
           </div>
+
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:8px 0 12px;">
             <input type="checkbox" ${eg.auto_lock !== false ? 'checked' : ''} onchange="state.editingGroup.auto_lock=this.checked" />
             超過結單時間自動鎖單
@@ -2313,8 +2515,7 @@
           </div>
           ${itemsHtml}
           <button class="btn btn-outline btn-block" style="margin-bottom:10px;" onclick="addDraftItem()">＋ 新增空白品項</button>
-          <button class="btn btn-primary btn-block" onclick="saveGroupForm()">💾 儲存並發布（複製 LINE 開團文案）</button>
-          ${eg.group_id ? `<button class="btn btn-danger btn-block" style="margin-top:10px;" onclick="deleteCurrentGroup()">${ICONS.trash} 刪除／下架此團購</button>` : ''}
+          <button class="btn btn-primary btn-block" onclick="saveGroupForm()">💾 ${eg.group_id ? '儲存修改並預覽開團文案' : '發布新團並預覽開團文案'}</button>
         </div>
       `;
     }
@@ -2421,20 +2622,40 @@
       renderFeedView(getActiveGroup());
     }
 
-    async function toggleAdminMode() {
+    function showLoading(title, sub) {
+      document.getElementById('loadingTitle').textContent = title || '正在處理中，請稍候...';
+      document.getElementById('loadingSub').textContent = sub || '資料同步至雲端中，請勿重複點擊或關閉畫面';
+      document.getElementById('loadingOverlay').classList.add('open');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.remove('open');
+    }
+
+    // 0ms 秒切團長模式：不再於切換畫面前卡住等 adminGetPanel
+    function toggleAdminMode() {
       state.adminMode = !state.adminMode;
       state.editingGroup = null;
-      if (state.adminMode && state.user.role === 'SUPER_ADMIN' && !IS_DEMO) {
-        try {
-          state.adminPanel = await apiCall('adminGetPanel');
-        } catch (e) { showToast(e.message); }
-      }
+      state.expandedAdv = {};
       renderAll();
+      if (state.adminMode && state.user.role === 'SUPER_ADMIN' && !IS_DEMO && (!state.adminPanel || !state.adminPanel.admins)) {
+        apiCall('adminGetPanel').then(p => {
+          state.adminPanel = p;
+          if (state.adminTab === 'super') renderSuperAdminPane();
+        }).catch(() => {});
+      }
     }
 
     function switchAdminTab(tab) {
       state.adminTab = tab;
-      renderAdminView(getActiveGroup());
+      state.expandedAdv = {};
+      if (tab === 'create') {
+        state.editingGroup = createBlankGroupDraft();
+      } else if (tab === 'edit') {
+        const g = getActiveGroup();
+        state.editingGroup = (g && g.can_manage) ? JSON.parse(JSON.stringify(g)) : null;
+      }
+      renderAll();
     }
 
     function setDrinkOption(itemId, key, val) {
@@ -2454,24 +2675,39 @@
       renderAdminGroupEditor(getActiveGroup());
     }
 
-    async function deleteCurrentGroup() {
+    function openDeleteGroupModal() {
       const g = getActiveGroup();
       if (!g) return;
-      if (!confirm('確定要刪除／下架「' + g.title + '」嗎？\n\n下架後買家將無法再看到此團，資料仍會安全封存在 Google Sheets 備查。')) return;
+      document.getElementById('deleteGroupWarnText').innerHTML =
+        `刪除後將清空「<strong>${escapeHtml(g.title)}</strong>」的所有品項與買家訂單顯示（共 ${g.orders.length} 筆訂單），此動作無法從前台復原！`;
+      document.getElementById('deleteConfirmCheck').checked = false;
+      document.getElementById('btnConfirmDeleteGroup').disabled = true;
+      document.getElementById('deleteGroupModal').classList.add('open');
+    }
+
+    async function executeDeleteGroup() {
+      const g = getActiveGroup();
+      if (!g) return;
+      closeModal('deleteGroupModal');
       if (IS_DEMO) {
         state.groups = state.groups.filter(x => x.group_id !== g.group_id);
         state.activeGroupId = state.groups[0] ? state.groups[0].group_id : '';
         state.editingGroup = null;
+        state.adminTab = 'report';
         renderAll();
-        showToast('🗑️ 已刪除／下架該團購');
+        showToast('🗑️ 已清空並刪除此團購');
         return;
       }
+      showLoading('正在刪除團購，請稍候...', '正在清空此團前台顯示並歸檔至雲端');
       try {
-        await apiCall('hostToggleStatus', { groupId: g.group_id, subType: 'groupStatus', status: 'ARCHIVED' });
+        const res = await apiCall('hostToggleStatus', { groupId: g.group_id, subType: 'groupStatus', status: 'ARCHIVED' });
         state.editingGroup = null;
-        showToast('🗑️ 已刪除／下架該團購');
-        await refreshFromServer();
+        state.adminTab = 'report';
+        if (res && res.bootstrap) applyBootstrapData(res.bootstrap, true);
+        else await refreshFromServer();
+        showToast('🗑️ 已清空並刪除此團購');
       } catch (e) { showToast('❌ ' + e.message); }
+      finally { hideLoading(); }
     }
 
     function openPresetGallery(idx) {
@@ -2500,25 +2736,28 @@
       showToast('✅ 已套用「' + label + '」範例圖示');
     }
 
+    // Optimistic UI：勾選 LINE Pay 0ms 瞬間反應，背景靜默同步
     async function toggleLinePayCheckbox(checked) {
       const g = getActiveGroup();
+      const my = getMyOrder(g);
       const method = checked ? 'LINE_PAY' : 'UNPAID';
-      const note = checked ? '已 LINE Pay 給團長' : '';
-      if (IS_DEMO) {
-        const my = getMyOrder(g);
-        if (my) {
-          my.payment_method = method;
-          my.bank_last5 = note;
-        }
-        showToast(checked ? '✅ 已勾選「已 LINE Pay 給團長」' : '已取消 LINE Pay 勾選');
-        renderPaymentView(g);
-        return;
+      const note = checked ? '已 LINE Pay 給團主' : '';
+      const prevMethod = my ? my.payment_method : 'UNPAID';
+      const prevNote = my ? my.bank_last5 : '';
+      if (my) {
+        my.payment_method = method;
+        my.bank_last5 = note;
       }
+      renderPaymentView(g);
+      showToast(checked ? '✅ 已勾選「已 LINE Pay 給團主」' : '已取消 LINE Pay 勾選');
+      if (IS_DEMO) return;
       try {
         await apiCall('reportPayment', { groupId: g.group_id, paymentMethod: method, bankLast5: note });
-        showToast(checked ? '✅ 已回報「已 LINE Pay 給團長」' : '已取消 LINE Pay 勾選');
-        await refreshFromServer();
-      } catch (e) { showToast('❌ ' + e.message); }
+      } catch (e) {
+        if (my) { my.payment_method = prevMethod; my.bank_last5 = prevNote; }
+        renderPaymentView(g);
+        showToast('❌ 同步失敗：' + e.message);
+      }
     }
 
     function adjustQty(itemId, delta) {
@@ -2588,16 +2827,18 @@
       const btn = document.getElementById('btnSubmitOrder');
       isSubmittingOrder = true;
       btn.disabled = true;
-      btn.textContent = '⏳ 傳送中...';
+      showLoading(totalQty === 0 ? '正在取消訂單，請稍候...' : '正在送出訂單，請稍候...', '資料同步至雲端中，請勿重複點擊');
       try {
         const res = await apiCall('submitOrder', { groupId: g.group_id, realName, note, items: cleanItems, itemOptions: cleanOptions });
+        if (res && res.bootstrap) applyBootstrapData(res.bootstrap, true);
+        else await refreshFromServer();
         showToast(res && res.deleted ? '已取消您的訂單' : '✅ 訂單已儲存！');
-        await refreshFromServer();
       } catch (e) {
         showToast('❌ ' + e.message);
         updateStickyFooter(g);
       } finally {
         isSubmittingOrder = false;
+        hideLoading();
       }
     }
 
@@ -2715,7 +2956,8 @@
         bank_code: state.features.defaultBankCode || '',
         bank_account: state.features.defaultBankAccount || '',
         bank_info: state.features.defaultBankInfo || '',
-        line_pay_info: state.features.defaultLinePayInfo || '',
+        enable_line_pay: state.features.defaultEnableLinePay !== false,
+        line_pay_info: state.features.defaultLinePayInfo || '請 LINE Pay 給團主',
         pickup_info: '',
         theme: themeKey || 'fruit',
         auto_lock: true,
@@ -2872,12 +3114,13 @@
       }
       try {
         const size = state.features.aiImageSize || '512px';
-        showToast('✨ AI 正在快速生成「' + it.name + '」示意圖 (' + size + ')...');
+        showLoading('AI 正在生成示意圖 (' + size + ')...', '請稍候數秒，完成後將自動套用');
         const res = await apiCall('hostGenerateAiImage', { itemName: it.name + ' ' + (it.spec || ''), imageSize: size });
         it.image_url = res.imageUrl;
         renderAdminGroupEditor(getActiveGroup());
         showToast('✅ AI 配圖完成！');
       } catch (err) { showToast('❌ ' + err.message); }
+      finally { hideLoading(); }
     }
 
     async function saveGroupForm() {
@@ -2914,15 +3157,17 @@
         return;
       }
 
+      showLoading(eg.group_id ? '正在儲存修改，請稍候...' : '正在發布新團購，請稍候...', '正在寫入雲端並同步所有品項，請勿重複點擊');
       try {
         const res = await apiCall('hostSaveGroup', { group: eg });
         state.activeGroupId = res.groupId;
         state.editingGroup = null;
-        copyLaunchAnnouncement(Object.assign({}, eg, { group_id: res.groupId }));
-        await refreshFromServer();
         state.adminTab = 'report';
-        renderAll();
+        if (res && res.bootstrap) applyBootstrapData(res.bootstrap, true);
+        else await refreshFromServer();
+        copyLaunchAnnouncement(Object.assign({}, eg, { group_id: res.groupId }));
       } catch (e) { showToast('❌ ' + e.message); }
+      finally { hideLoading(); }
     }
 
     function copyLaunchAnnouncement(g) {
@@ -2934,27 +3179,30 @@
         `⏰ 結單時間：${formatShortTime(g.deadline)}`,
         ...(g.pickup_info ? [`📍 到貨／取貨：${g.pickup_info}`] : []),
         '━━━━━━━━━━',
-        ...g.items.map(it => `• ${it.name}${it.spec ? ' (' + it.spec + ')' : ''} $${it.price}${it.box_multiple >= 2 ? '（每' + it.box_multiple + '件成箱）' : ''}`),
+        ...g.items.map(it => `• ${formatItemDisplayName(g, it)}${!(g.theme === 'drink' && (it.spec === 'L' || it.spec === 'M')) && it.spec ? ' (' + it.spec + ')' : ''} $${it.price}${it.box_multiple >= 2 ? '（每滿' + it.box_multiple + '件成單）' : ''}`),
         '━━━━━━━━━━',
         `👉 點連結直接登記／修改數量：`,
         shareUrl,
       ];
-      copyText(lines.join('\n'), '✅ 已發布並複製 LINE 開團文案！');
+      openTextPreview('📢 開團公告文案預覽', lines.join('\n'));
     }
 
-    // 團長收款／領貨／開關團
+    // Optimistic UI：勾選已付／已領 0ms 瞬間變色，背景靜默寫入
     async function toggleOrderFlag(orderId, field, value) {
       const g = getActiveGroup();
-      if (IS_DEMO) {
-        const o = g.orders.find(x => x.order_id === orderId);
-        if (o) o[field] = value;
-        renderAdminReport(g);
-        return;
-      }
+      const o = g && g.orders.find(x => x.order_id === orderId);
+      if (!o) return;
+      const prev = o[field];
+      o[field] = value;
+      renderAdminReport(g);
+      if (IS_DEMO) return;
       try {
         await apiCall('hostToggleStatus', { groupId: g.group_id, subType: 'orderFlag', orderId, field, value });
-        await refreshFromServer();
-      } catch (e) { showToast('❌ ' + e.message); }
+      } catch (e) {
+        o[field] = prev;
+        renderAdminReport(g);
+        showToast('❌ 同步失敗：' + e.message);
+      }
     }
 
     async function toggleGroupOpenClose() {
@@ -3093,8 +3341,32 @@
     }
 
     // ============================================================
-    // 9. 報表文字複製 ＆ 純前端 Canvas 高解析對帳長圖輸出
+    // 9. 匯出預覽彈窗（文字微調複製、對帳長圖預覽、款式 2 省墨領貨簽名 Excel）
     // ============================================================
+    let _lastExportImgUrl = '';
+    let _lastExportImgName = '對帳表.png';
+
+    function openTextPreview(title, content) {
+      document.getElementById('textPreviewTitle').textContent = title;
+      document.getElementById('textPreviewArea').value = content;
+      document.getElementById('textPreviewModal').classList.add('open');
+    }
+
+    function copyFromPreviewModal() {
+      const txt = document.getElementById('textPreviewArea').value;
+      copyText(txt, '✅ 已複製文字，可直接貼到 LINE！');
+      closeModal('textPreviewModal');
+    }
+
+    function downloadPreviewImage() {
+      if (!_lastExportImgUrl) return;
+      const link = document.createElement('a');
+      link.download = _lastExportImgName;
+      link.href = _lastExportImgUrl;
+      link.click();
+      showToast('💾 已觸發下載（若在 LINE 內也可長按圖片儲存）');
+    }
+
     function copyVendorText() {
       const g = getActiveGroup();
       const totals = getItemTotals(g);
@@ -3103,8 +3375,8 @@
       g.items.forEach(it => {
         const q = totals[it.item_id] || 0;
         grand += q * it.price;
+        const disp = formatItemDisplayName(g, it);
         if (g.theme === 'drink' && q > 0) {
-          // 飲料團自動依糖冰細項分列杯數，直接照唸給飲料店
           const breakdown = {};
           g.orders.forEach(o => {
             const oq = Number(o.items[it.item_id]) || 0;
@@ -3113,23 +3385,24 @@
               breakdown[key] = (breakdown[key] || 0) + oq;
             }
           });
-          lines.push(`• ${it.name}${it.spec ? ' (' + it.spec + ')' : ''}：共 ${q} 杯（$${(q * it.price).toLocaleString()}）`);
+          lines.push(`• ${disp}：共 ${q} 杯（$${(q * it.price).toLocaleString()}）`);
           Object.keys(breakdown).forEach(k => lines.push(`    - ${k.trim()} × ${breakdown[k]}`));
         } else {
-          lines.push(`• ${it.name}${it.spec ? ' (' + it.spec + ')' : ''}：${q} 件（$${(q * it.price).toLocaleString()}）`);
+          lines.push(`• ${disp}${!(g.theme === 'drink' && (it.spec === 'L' || it.spec === 'M')) && it.spec ? ' (' + it.spec + ')' : ''}：${q} 件（$${(q * it.price).toLocaleString()}）`);
         }
       });
       lines.push('━━━━━━━━━━', `總金額：$${grand.toLocaleString()}`);
-      copyText(lines.join('\n'), '✅ 已複製廠商叫貨單');
+      openTextPreview('📋 廠商叫貨單預覽', lines.join('\n'));
     }
 
     function copyGroupBillingText() {
       const g = getActiveGroup();
+      const bank = getGroupBankParts(g);
       const lines = [
         `🧾【${g.title}】結單對帳金額`,
         ...(g.pickup_info ? [`📍 到貨／取貨：${g.pickup_info}`] : []),
-        ...(g.line_pay_info ? [`💚 LINE Pay（推薦）：${g.line_pay_info}`] : []),
-        `🏦 匯款資訊：${g.bank_info}`,
+        ...(g.enable_line_pay !== false ? ['💚 LINE Pay：請 LINE Pay 給團主'] : []),
+        ...(bank.code || bank.account ? [`🏦 匯款資訊：(${bank.code}) ${bank.account}`] : []),
         '━━━━━━━━━━',
       ];
       g.orders.forEach(o => {
@@ -3137,11 +3410,12 @@
       });
       const grandAmt = g.orders.reduce((s, o) => s + o.total_amount, 0);
       lines.push('━━━━━━━━━━', `共 ${g.orders.length} 人｜合計 $${grandAmt.toLocaleString()}`);
-      copyText(lines.join('\n'), '✅ 已複製群組對帳公告');
+      openTextPreview('📢 群組對帳公告預覽', lines.join('\n'));
     }
 
     function copyUnpaidText() {
       const g = getActiveGroup();
+      const bank = getGroupBankParts(g);
       const unpaid = g.orders.filter(o => !o.is_paid);
       if (!unpaid.length) {
         showToast('🎉 太棒了！所有團員都已確認付款完成！');
@@ -3149,7 +3423,7 @@
       }
       const lines = [
         `💸【${g.title}】付款提醒（尚有 ${unpaid.length} 位）`,
-        '請以下朋友有空記得付款喔（優先推薦 LINE Pay 或匯款）🙏',
+        `請以下朋友有空記得付款喔${g.enable_line_pay !== false ? '（優先推薦 LINE Pay 或匯款）' : '（優先推薦銀行匯款）'}🙏`,
         '━━━━━━━━━━',
         ...unpaid.map(o => {
           const tag = o.payment_method === 'CASH'
@@ -3158,10 +3432,10 @@
           return `• ${o.real_name}${o.note ? '(' + o.note + ')' : ''}：$${o.total_amount.toLocaleString()} ${tag}`.trim();
         }),
         '━━━━━━━━━━',
-        ...(g.line_pay_info ? [`💚 LINE Pay：${g.line_pay_info}`] : []),
-        ...(g.bank_info ? [`🏦 銀行匯款：${g.bank_info}`] : []),
+        ...(g.enable_line_pay !== false ? ['💚 LINE Pay：請 LINE Pay 給團主'] : []),
+        ...(bank.code || bank.account ? [`🏦 銀行匯款：(${bank.code}) ${bank.account}`] : []),
       ];
-      copyText(lines.join('\n'), `✅ 已複製 ${unpaid.length} 位未付款提醒名單！`);
+      openTextPreview(`💸 未付款名單預覽（${unpaid.length} 位）`, lines.join('\n'));
     }
 
     function copyBoxReminderText() {
@@ -3169,18 +3443,114 @@
       const totals = getItemTotals(g);
       const alerts = [];
       g.items.forEach(it => {
-        if (it.box_multiple >= 2) {
-          const q = totals[it.item_id] || 0;
+        const q = totals[it.item_id] || 0;
+        const disp = formatItemDisplayName(g, it);
+        if (it.min_qty >= 2 && q > 0 && q < it.min_qty) {
+          alerts.push(`🎯 ${disp}：目前 ${q} 件，還差 ${it.min_qty - q} 件達成團門檻（滿 ${it.min_qty} 件）！`);
+        }
+        if (it.box_multiple >= 2 && q > 0) {
           const rem = q % it.box_multiple;
-          if (q > 0 && rem > 0) {
+          if (rem > 0) {
             const need = it.box_multiple - rem;
-            alerts.push(`🔥 ${it.name}${it.spec ? '(' + it.spec + ')' : ''}：目前 ${q} 件，只差 ${need} 件滿第 ${Math.floor(q / it.box_multiple) + 1} 箱！`);
+            alerts.push(`🔥 ${disp}：目前 ${q} 件，還差 ${need} 件滿第 ${Math.floor(q / it.box_multiple) + 1} 單（每滿 ${it.box_multiple} 件成單）！`);
           }
         }
       });
-      if (!alerts.length) { showToast('目前所有品項皆已滿箱或無倍數限制'); return; }
+      if (!alerts.length) { showToast('目前所有品項皆已達成單條件或無門檻限制'); return; }
       const shareUrl = APP_CONFIG.LIFF_ID ? `https://liff.line.me/${APP_CONFIG.LIFF_ID}?group=${g.group_id}` : window.location.href;
-      copyText(`【${g.title} 湊箱催單🔥】\n${alerts.join('\n')}\n👉 幫忙湊箱點這裡：${shareUrl}`, '✅ 已複製湊箱催單文案！');
+      openTextPreview('📣 湊單提醒預覽', `【${g.title} 湊單提醒🔥】\n${alerts.join('\n')}\n👉 幫忙湊單點這裡：${shareUrl}`);
+    }
+
+    // 款式 2：柔和莫蘭迪藍細標頭、極淺灰/白交替、大字體、簽名欄純淨留白、A4 滿版列印 Excel (.xls)
+    function exportPickupExcel() {
+      const g = getActiveGroup();
+      const itemMap = {};
+      g.items.forEach(it => { itemMap[it.item_id] = it; });
+
+      let bodyRows = '';
+      let grandQty = 0;
+      let grandAmt = 0;
+
+      g.orders.forEach((o, bIdx) => {
+        const iids = Object.keys(o.items).filter(iid => o.items[iid] > 0 && itemMap[iid]);
+        if (!iids.length) return;
+        const rowBg = bIdx % 2 === 0 ? '#F5F7F9' : '#FFFFFF';
+        const span = iids.length;
+        const buyerDisplay = escapeHtml(o.real_name) + (o.note ? `<br><span style="font-size:11pt;font-weight:normal;color:#555555;">(${escapeHtml(o.note)})</span>` : '');
+        grandQty += o.total_qty;
+        grandAmt += o.total_amount;
+
+        iids.forEach((iid, iIdx) => {
+          const it = itemMap[iid];
+          const q = o.items[iid];
+          const topBorder = iIdx === 0 ? 'border-top:1.5pt solid #7B8794;' : 'border-top:0.5pt solid #E5E7EB;';
+          const itemLabel = escapeHtml(formatItemDisplayName(g, it)) +
+            (!(g.theme === 'drink' && (it.spec === 'L' || it.spec === 'M')) && it.spec ? ' (' + escapeHtml(it.spec) + ')' : '') +
+            escapeHtml(formatItemOptLabel(g, o, iid));
+
+          bodyRows += `<tr style="background:${rowBg};height:28pt;">`;
+          if (iIdx === 0) {
+            bodyRows += `<td rowspan="${span}" style="${topBorder}border-left:1pt solid #9FB3C8;border-right:0.5pt solid #CBD2D9;text-align:center;vertical-align:middle;font-size:16pt;font-weight:bold;color:#1F2933;">${buyerDisplay}</td>`;
+          }
+          bodyRows += `<td style="${topBorder}border-right:0.5pt solid #CBD2D9;padding:4pt 6pt;font-size:12pt;color:#222222;">${itemLabel}</td>`;
+          bodyRows += `<td style="${topBorder}border-right:0.5pt solid #CBD2D9;text-align:center;font-size:14pt;font-weight:bold;color:#111111;">${q}</td>`;
+          bodyRows += `<td style="${topBorder}border-right:0.5pt solid #CBD2D9;text-align:right;padding-right:6pt;font-size:12pt;color:#333333;">$${(q * it.price).toLocaleString()}</td>`;
+          if (iIdx === 0) {
+            bodyRows += `<td rowspan="${span}" style="${topBorder}border-right:0.5pt solid #CBD2D9;text-align:right;vertical-align:middle;padding-right:8pt;font-size:16pt;font-weight:bold;color:#C9332B;">$${o.total_amount.toLocaleString()}</td>`;
+            bodyRows += `<td rowspan="${span}" style="${topBorder}border-right:1pt solid #9FB3C8;"></td>`;
+          }
+          bodyRows += '</tr>';
+        });
+      });
+
+      const excelHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            @page { size: A4 portrait; margin: 1cm; }
+            table { border-collapse: collapse; width: 100%; font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+          </style>
+          <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>
+            <x:Name>領貨簽名表</x:Name>
+            <x:WorksheetOptions><x:FitToPage/><x:Print><x:FitWidth>1</x:FitWidth><x:FitHeight>0</x:FitHeight></x:Print></x:WorksheetOptions>
+          </x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+        </head>
+        <body>
+          <table>
+            <col width="140"><col width="220"><col width="68"><col width="95"><col width="115"><col width="230">
+            <tr style="height:34pt;">
+              <td colspan="4" style="font-size:16pt;font-weight:bold;color:#243B53;border-bottom:1.5pt solid #355C7D;padding:4pt;">${escapeHtml(g.title)} — 領貨簽名表</td>
+              <td colspan="2" style="font-size:10pt;font-weight:bold;color:#627D98;text-align:right;border-bottom:1.5pt solid #355C7D;padding:4pt;">${escapeHtml(g.pickup_info || '')}</td>
+            </tr>
+            <tr style="background:#355C7D;color:#FFFFFF;height:32pt;">
+              <th style="font-size:14pt;font-weight:bold;border:0.5pt solid #243B53;">訂購人</th>
+              <th style="font-size:14pt;font-weight:bold;border:0.5pt solid #243B53;">商品名稱</th>
+              <th style="font-size:14pt;font-weight:bold;border:0.5pt solid #243B53;">數量</th>
+              <th style="font-size:14pt;font-weight:bold;border:0.5pt solid #243B53;">小計</th>
+              <th style="font-size:14pt;font-weight:bold;border:0.5pt solid #243B53;">總金額</th>
+              <th style="font-size:14pt;font-weight:bold;border:0.5pt solid #243B53;">付款完成並取貨，請簽名</th>
+            </tr>
+            ${bodyRows}
+            <tr style="background:#EDF2F7;height:34pt;border-top:2pt solid #243B53;border-bottom:1.5pt solid #243B53;">
+              <td style="text-align:center;font-size:14pt;font-weight:bold;color:#1F2933;">合　計</td>
+              <td style="padding-left:6pt;font-size:13pt;font-weight:bold;color:#1F2933;">共 ${g.orders.length} 人</td>
+              <td style="text-align:center;font-size:14pt;font-weight:bold;color:#111111;">${grandQty}</td>
+              <td style="text-align:right;padding-right:6pt;font-size:13pt;font-weight:bold;color:#1F2933;">$${grandAmt.toLocaleString()}</td>
+              <td style="text-align:right;padding-right:8pt;font-size:16pt;font-weight:bold;color:#C9332B;">$${grandAmt.toLocaleString()}</td>
+              <td></td>
+            </tr>
+          </table>
+        </body></html>`;
+
+      const blob = new Blob(['\ufeff' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${g.title}_領貨簽名表.xls`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast('📊 已匯出領貨簽名 Excel（款式 2・A4 列印版）！');
     }
 
     function exportReportImage() {
@@ -3215,20 +3585,21 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
-      // 標題列
-      ctx.fillStyle = '#243B53';
+      // 標題列（暖咖啡棕風格）
+      ctx.fillStyle = '#3B2820';
       ctx.fillRect(0, 0, W, headerH);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 28px "Noto Sans TC", sans-serif';
       ctx.fillText(g.title + ' — 買家對帳總表', 24, 46);
       ctx.font = '16px "Noto Sans TC", sans-serif';
-      ctx.fillStyle = '#D9E2EC';
-      ctx.fillText('匯款資訊：' + (g.bank_info || '') + '　｜　共 ' + g.orders.length + ' 人', 24, 76);
+      ctx.fillStyle = '#F5DFC9';
+      const bp = getGroupBankParts(g);
+      ctx.fillText(`匯款：(${bp.code}) ${bp.account}　｜　共 ${g.orders.length} 人`, 24, 76);
 
       // 表頭
       const cols = [0, 230, 520, 610, 745, W];
-      const headers = ['買家姓名', '商品名稱', '數量', '小計', '總金額'];
-      ctx.fillStyle = '#334E68';
+      const headers = ['訂購人', '商品名稱', '數量', '小計', '總金額'];
+      ctx.fillStyle = '#5C4033';
       ctx.fillRect(0, headerH, W, 46);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
@@ -3279,11 +3650,10 @@
       ctx.fillStyle = '#D64545';
       ctx.fillText('$' + grandAmt.toLocaleString(), cols[5] - 16, fy + 34);
 
-      const link = document.createElement('a');
-      link.download = `${g.title}_對帳表.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('🖼️ 已產生高解析對帳長圖！');
+      _lastExportImgUrl = canvas.toDataURL('image/png');
+      _lastExportImgName = `${g.title}_對帳表.png`;
+      document.getElementById('imgPreviewEl').src = _lastExportImgUrl;
+      document.getElementById('imgPreviewModal').classList.add('open');
     }
 
     // ============================================================
