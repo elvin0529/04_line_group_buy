@@ -127,7 +127,7 @@
     }
     .demo-bar select option { color: #111; }
 
-    /* 頂部標頭 */
+    /* 頂部標頭（買家淺色 vs 團長深藍控制台語境分離） */
     .top-header {
       background: var(--surface);
       padding: 14px 16px 10px;
@@ -135,6 +135,28 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      transition: background-color 0.2s ease;
+    }
+    .top-header.admin-mode {
+      background: #1E3247;
+      border-bottom-color: #152536;
+    }
+    .top-header.admin-mode .group-title { color: #FFFFFF; }
+    .top-header.admin-mode .host-btn {
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.35);
+    }
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      vertical-align: -3px;
     }
     .header-row {
       display: flex;
@@ -445,14 +467,32 @@
       box-shadow: 0 0 0 3px rgba(46, 111, 64, 0.12);
     }
 
-    /* 商品卡片 */
+    /* 商品卡片（已選亮框 + 44px 拇指友善觸控） */
     .item-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 13px 12px;
+      margin-bottom: 11px;
       box-shadow: var(--shadow);
+      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .item-card.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(46, 111, 64, 0.14);
+    }
+    .item-subtotal-badge {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .item-top {
       display: flex;
@@ -499,7 +539,7 @@
     .badge-green { background: var(--primary-light); color: var(--primary-dark); }
     .badge-warn { background: var(--warning-light); color: #9A6307; }
 
-    /* 數量加減器 */
+    /* 數量加減器（ui-ux-pro-max 44px 友善觸控） */
     .stepper {
       display: flex;
       align-items: center;
@@ -507,24 +547,28 @@
       flex-shrink: 0;
     }
     .step-btn {
-      width: 34px;
-      height: 34px;
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      min-height: 42px;
       border-radius: 50%;
       border: none;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: opacity 0.12s ease;
     }
+    .step-btn:active { opacity: 0.72; }
     .step-minus { background: #EFECE6; color: var(--text); }
     .step-plus { background: var(--accent); color: #fff; }
-    .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .step-btn:disabled { opacity: 0.32; cursor: not-allowed; }
     .step-val {
-      min-width: 22px;
+      min-width: 24px;
       text-align: center;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
     }
 
@@ -555,7 +599,7 @@
     }
     .box-bar-fill.almost { background: var(--accent); }
 
-    /* 底部懸浮結帳條 */
+    /* 底部懸浮結帳條（含手機底部安全區留白） */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -565,13 +609,13 @@
       max-width: 480px;
       background: var(--primary-dark);
       color: #fff;
-      padding: 12px 16px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       z-index: 30;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.14);
     }
     .footer-total { font-size: 15px; font-weight: 900; }
     .footer-sub { font-size: 11px; opacity: 0.85; }
@@ -705,22 +749,89 @@
       margin-bottom: 14px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.04);
     }
-    .drink-opt-row {
-      margin-top: 9px;
-      padding-top: 8px;
+    /* 飲料糖冰一鍵膠囊（數量 > 0 才展開） */
+    .drink-pills-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
     }
-    .drink-opt-row select {
-      width: 100%;
-      padding: 6px 8px;
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .pill-row:last-child { margin-bottom: 0; }
+    .pill-row-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--muted);
+      min-width: 34px;
+    }
+    .opt-pill {
+      padding: 6px 10px;
+      min-height: 32px;
+      border-radius: 999px;
       border: 1px solid #D5CEC2;
-      border-radius: 8px;
-      font-size: 12px;
-      font-family: inherit;
       background: #FFFEFC;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    /* 團長飲料預設尺寸 L/M 切換 */
+    .size-toggle {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .size-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #D5CEC2;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .size-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    /* 團長品項進階設定折疊列 */
+    .adv-toggle {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed #CFC6B8;
+      background: var(--bg);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .adv-panel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
     }
     .preset-grid {
       display: grid;
@@ -813,19 +924,28 @@
     </div>
 
     <!-- 頂部標頭 -->
-    <header class="top-header">
+    <header id="topHeader" class="top-header">
       <div class="header-row">
-        <h1 id="headerTitle" class="group-title">🍓 載入團購中...</h1>
-        <button id="btnAdminToggle" class="host-btn hidden" onclick="toggleAdminMode()">⚙️ 團長管理</button>
+        <h1 id="headerTitle" class="group-title">載入團購中...</h1>
+        <button id="btnAdminToggle" class="host-btn hidden" onclick="toggleAdminMode()"></button>
       </div>
       <div id="groupSwitcher" class="group-switcher hidden"></div>
     </header>
 
-    <!-- 買家主分頁 -->
+    <!-- 買家主分頁（統一 1.75px SVG Icon） -->
     <nav id="buyerTabs" class="tabs">
-      <button class="tab-btn active" data-tab="order" onclick="switchBuyerTab('order')">🛒 我要下單</button>
-      <button class="tab-btn" data-tab="feed" onclick="switchBuyerTab('feed')">📋 大家買了什麼</button>
-      <button class="tab-btn" data-tab="payment" onclick="switchBuyerTab('payment')">💳 我的付款</button>
+      <button class="tab-btn active" data-tab="order" onclick="switchBuyerTab('order')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        我要下單
+      </button>
+      <button class="tab-btn" data-tab="feed" onclick="switchBuyerTab('feed')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        大家買了什麼
+      </button>
+      <button class="tab-btn" data-tab="payment" onclick="switchBuyerTab('payment')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        我的付款
+      </button>
     </nav>
 
     <!-- 主內容區 -->
@@ -880,9 +1000,18 @@
       <!-- ====== 團長／主管理者視圖 ====== -->
       <section id="viewAdmin" class="hidden">
         <div class="sub-tabs">
-          <button id="adminTabReport" class="sub-tab active" onclick="switchAdminTab('report')">📊 結單報表</button>
-          <button id="adminTabGroup" class="sub-tab" onclick="switchAdminTab('group')">📝 開新團/改價</button>
-          <button id="adminTabSuper" class="sub-tab hidden" onclick="switchAdminTab('super')">👑 系統權限</button>
+          <button id="adminTabReport" class="sub-tab active" onclick="switchAdminTab('report')">
+            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            報表＆收款
+          </button>
+          <button id="adminTabGroup" class="sub-tab" onclick="switchAdminTab('group')">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            編輯/開新團
+          </button>
+          <button id="adminTabSuper" class="sub-tab hidden" onclick="switchAdminTab('super')">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            權限設定
+          </button>
         </div>
 
         <!-- 管理子頁 1：結單報表與對帳 -->
@@ -997,8 +1126,61 @@
       daily:   { icon: '🧺', label: '日用', bannerIcon: '🧺' },
     };
 
-    const DRINK_SUGARS = ['微糖', '無糖', '半糖', '少糖', '一分糖', '正常糖'];
-    const DRINK_ICES   = ['微冰', '去冰', '少冰', '正常冰', '完全去冰', '常溫', '溫', '熱'];
+    const ICONS = {
+      gear: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      back: '<svg class="svg-icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+      upload: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      gallery: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+      sparkle: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg>',
+      trash: '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+      sliders: '<svg class="svg-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
+    };
+
+    const DRINK_SUGARS = ['無糖', '1分', '3分微糖', '5分半糖', '7分少糖', '正常'];
+    const DRINK_ICES   = ['正常冰', '少冰', '微冰', '去冰', '溫', '熱'];
+
+    // 4 大主題專屬代表性多元素預設示意圖（未傳圖時自動顯示）
+    function getThemeDefaultSvg(themeKey) {
+      const k = themeKey || 'fruit';
+      let svg = '';
+      if (k === 'fruit') {
+        // 多水果組合（甜柿 + 草莓 + 葡萄）
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+          `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5E6"/><stop offset="100%" stop-color="#FDE4C8"/></linearGradient></defs>` +
+          `<rect width="240" height="240" rx="36" fill="url(#bg)"/>` +
+          `<text x="78" y="118" font-size="82" text-anchor="middle">🍇</text>` +
+          `<text x="160" y="122" font-size="80" text-anchor="middle">🍊</text>` +
+          `<text x="120" y="182" font-size="86" text-anchor="middle">🍓</text></svg>`;
+      } else if (k === 'dessert') {
+        // 一片草莓切片蛋糕
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+          `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF0F4"/><stop offset="100%" stop-color="#FAD4E0"/></linearGradient></defs>` +
+          `<rect width="240" height="240" rx="36" fill="url(#bg)"/>` +
+          `<circle cx="120" cy="128" r="78" fill="#FFFFFF" opacity="0.65"/>` +
+          `<text x="120" y="158" font-size="118" text-anchor="middle">🍰</text></svg>`;
+      } else if (k === 'snack') {
+        // 綜合零食代表（曲奇 + 爆米花 + 堅果）
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+          `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF6E0"/><stop offset="100%" stop-color="#F7DFB2"/></linearGradient></defs>` +
+          `<rect width="240" height="240" rx="36" fill="url(#bg)"/>` +
+          `<text x="80" y="116" font-size="78" text-anchor="middle">🍿</text>` +
+          `<text x="162" y="120" font-size="74" text-anchor="middle">🥜</text>` +
+          `<text x="120" y="184" font-size="86" text-anchor="middle">🍪</text></svg>`;
+      } else if (k === 'drink') {
+        // 一杯手搖珍珠奶茶
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+          `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8EFE4"/><stop offset="100%" stop-color="#E8D2BA"/></linearGradient></defs>` +
+          `<rect width="240" height="240" rx="36" fill="url(#bg)"/>` +
+          `<circle cx="120" cy="126" r="78" fill="#FFFFFF" opacity="0.6"/>` +
+          `<text x="120" y="160" font-size="122" text-anchor="middle">🧋</text></svg>`;
+      } else {
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+          `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EDF4FB"/><stop offset="100%" stop-color="#D4E5F5"/></linearGradient></defs>` +
+          `<rect width="240" height="240" rx="36" fill="url(#bg)"/>` +
+          `<text x="120" y="156" font-size="112" text-anchor="middle">🧺</text></svg>`;
+      }
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
 
     const PRESET_GALLERY = [
       {
@@ -1085,6 +1267,7 @@
       draftQty: {},        // 當前買家選取的數量 { item_id: qty }
       draftOptions: {},    // 飲料糖冰選項 { item_id: { sugar, ice } }
       editingGroup: null,  // 團長正在編輯/新建的團購表單
+      expandedAdv: {},     // 團長編輯頁各品項進階設定展開狀態
       presetTargetIdx: -1, // 範例圖庫要套用的品項索引
     };
 
@@ -1318,8 +1501,8 @@
           state.draftQty[it.item_id] = (myOrder && myOrder.items[it.item_id]) ? Number(myOrder.items[it.item_id]) : 0;
           const savedOpt = (myOrder && myOrder.item_options && myOrder.item_options[it.item_id]) || {};
           state.draftOptions[it.item_id] = {
-            sugar: savedOpt.sugar || DRINK_SUGARS[0],
-            ice: savedOpt.ice || DRINK_ICES[0],
+            sugar: savedOpt.sugar || '3分微糖',
+            ice: savedOpt.ice || '微冰',
           };
         });
       }
@@ -1382,12 +1565,19 @@
       applyTheme(activeTheme);
       const themeIcon = (THEME_PRESETS[activeTheme] || THEME_PRESETS.fruit).icon;
 
-      // Header
-      document.getElementById('headerTitle').textContent = g ? (themeIcon + ' ' + g.title) : '🍓 目前尚無進行中團購';
+      // Header（買家主題色 vs 團長深藍控制台語境分離）
+      const headerEl = document.getElementById('topHeader');
+      headerEl.classList.toggle('admin-mode', state.adminMode);
+      const titleEl = document.getElementById('headerTitle');
+      if (state.adminMode) {
+        titleEl.innerHTML = ICONS.gear + ' 團長控制台';
+      } else {
+        titleEl.textContent = g ? (themeIcon + ' ' + g.title) : '🍓 目前尚無進行中團購';
+      }
       const adminBtn = document.getElementById('btnAdminToggle');
       adminBtn.classList.toggle('hidden', !canAnyManage);
       adminBtn.classList.toggle('active', state.adminMode);
-      adminBtn.textContent = state.adminMode ? '← 回買家畫面' : '⚙️ 團長管理';
+      adminBtn.innerHTML = state.adminMode ? (ICONS.back + ' 回買家頁') : (ICONS.gear + ' 團長管理');
 
       // 多團切換膠囊（超過 1 團才顯示）
       const switcher = document.getElementById('groupSwitcher');
@@ -1427,6 +1617,14 @@
       } else {
         renderAdminView(g);
       }
+    }
+
+    function formatItemDisplayName(g, it) {
+      const base = it.name || '';
+      if (g && g.theme === 'drink' && (it.spec === 'L' || it.spec === 'M')) {
+        return `${base} (${it.spec})`;
+      }
+      return base;
     }
 
     function renderOrderView(g) {
@@ -1547,43 +1745,43 @@
             </div>`;
         }
 
-        const thumbHtml = it.image_url
-          ? `<img class="item-thumb" style="cursor:pointer;" onclick="openItemDetail('${it.item_id}')" src="${escapeHtml(it.image_url)}" alt="${escapeHtml(it.name)}" />`
-          : `<div class="item-thumb" style="cursor:pointer;" onclick="openItemDetail('${it.item_id}')">${getFruitEmoji(it.name)}</div>`;
+        const thumbSrc = it.image_url || getThemeDefaultSvg(g.theme);
+        const thumbHtml = `<img class="item-thumb" style="cursor:pointer;" onclick="openItemDetail('${it.item_id}')" src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(it.name)}" />`;
 
         const descHtml = it.description
           ? `<div class="item-desc-preview">${escapeHtml(it.description)}</div>
-             <button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">🔍 查看照片與完整說明 ▸</button>`
-          : (it.image_url ? `<button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">🔍 放大看照片 ▸</button>` : '');
+             <button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">查看照片與完整說明 ▸</button>`
+          : (it.image_url ? `<button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">放大看照片 ▸</button>` : '');
 
-        // 飲料模式糖度與冰度選單
+        // 飲料模式糖度與冰度一鍵膠囊（漸進揭露：數量 > 0 才展開）
         let drinkOptHtml = '';
-        if (g.theme === 'drink') {
-          const curOpt = state.draftOptions[it.item_id] || { sugar: DRINK_SUGARS[0], ice: DRINK_ICES[0] };
+        if (g.theme === 'drink' && myDraft > 0) {
+          const curOpt = state.draftOptions[it.item_id] || { sugar: '3分微糖', ice: '微冰' };
           drinkOptHtml = `
-            <div class="drink-opt-row">
-              <div>
-                <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">🍬 甜度</div>
-                <select ${g.is_locked ? 'disabled' : ''} onchange="setDrinkOption('${it.item_id}', 'sugar', this.value)">
-                  ${DRINK_SUGARS.map(s => `<option value="${s}" ${curOpt.sugar === s ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
+            <div class="drink-pills-wrap">
+              <div class="pill-row">
+                <span class="pill-row-label">甜度</span>
+                ${DRINK_SUGARS.map(s => `<button type="button" class="opt-pill ${curOpt.sugar === s ? 'active' : ''}" ${g.is_locked ? 'disabled' : ''} onclick="setDrinkOption('${it.item_id}', 'sugar', '${s}')">${s}</button>`).join('')}
               </div>
-              <div>
-                <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">🧊 冰塊</div>
-                <select ${g.is_locked ? 'disabled' : ''} onchange="setDrinkOption('${it.item_id}', 'ice', this.value)">
-                  ${DRINK_ICES.map(ic => `<option value="${ic}" ${curOpt.ice === ic ? 'selected' : ''}>${ic}</option>`).join('')}
-                </select>
+              <div class="pill-row">
+                <span class="pill-row-label">冰熱</span>
+                ${DRINK_ICES.map(ic => `<button type="button" class="opt-pill ${curOpt.ice === ic ? 'active' : ''}" ${g.is_locked ? 'disabled' : ''} onclick="setDrinkOption('${it.item_id}', 'ice', '${ic}')">${ic}</button>`).join('')}
               </div>
             </div>`;
         }
 
+        const displayName = formatItemDisplayName(g, it);
+        const showSpecLine = !(g.theme === 'drink' && (it.spec === 'L' || it.spec === 'M')) && it.spec;
+        const subBadge = myDraft > 0 ? `<span class="item-subtotal-badge">$${(myDraft * it.price).toLocaleString()}</span>` : '';
+
         return `
-          <div class="item-card">
+          <div class="item-card ${myDraft > 0 ? 'is-selected' : ''}">
+            ${subBadge}
             <div class="item-top">
               ${thumbHtml}
               <div class="item-info">
-                <div class="item-name" style="cursor:pointer;" onclick="openItemDetail('${it.item_id}')">${escapeHtml(it.name)}</div>
-                <div class="item-spec">${escapeHtml(it.spec || '')}</div>
+                <div class="item-name" style="cursor:pointer;" onclick="openItemDetail('${it.item_id}')">${escapeHtml(displayName)}</div>
+                ${showSpecLine ? `<div class="item-spec">${escapeHtml(it.spec)}</div>` : ''}
                 <div class="item-price-row">
                   <span class="item-price">$${it.price.toLocaleString()}</span>
                   ${limitBadge}
@@ -1912,11 +2110,14 @@
 
       el.innerHTML = `
         <div class="card">
-          <div class="card-title">
+          <div class="card-title" style="flex-wrap:wrap;gap:6px;">
             <span>⚡ 快捷操作（${g.orders.length} 人・$${grandAmt.toLocaleString()}）</span>
-            <button class="btn btn-sm ${g.status === 'OPEN' ? 'btn-danger' : 'btn-primary'}" onclick="toggleGroupOpenClose()">
-              ${g.status === 'OPEN' ? '🔒 手動結單' : '🔓 重新開放'}
-            </button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm ${g.status === 'OPEN' ? 'btn-outline' : 'btn-primary'}" onclick="toggleGroupOpenClose()">
+                ${g.status === 'OPEN' ? '🔒 手動結單' : '🔓 重新開放'}
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCurrentGroup()">${ICONS.trash} 刪除團購</button>
+            </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button class="btn btn-primary btn-sm" onclick="exportReportImage()">🖼️ 存成對帳長圖</button>
@@ -1980,51 +2181,64 @@
       if (eg.bank_account === undefined) eg.bank_account = egBank.account;
 
       const itemsHtml = eg.items.map((it, idx) => {
+        if (isDrinkTheme && it.spec !== 'L' && it.spec !== 'M') {
+          it.spec = 'L';
+        }
         const ruleParts = [];
-        if (it.min_qty > 0) ruleParts.push(`至少滿 ${it.min_qty} 件才成團`);
-        if (it.box_multiple >= 2) ruleParts.push(`每 ${it.box_multiple} 件成 1 箱（${it.box_multiple}、${it.box_multiple * 2}、${it.box_multiple * 3}…）`);
-        if (it.limit_qty > 0) ruleParts.push(`上限 ${it.limit_qty} 件`);
-        const ruleSummary = ruleParts.length ? ruleParts.join(' ＋ ') : '無限制（1 件即可訂購）';
+        if (!isDrinkTheme && it.spec) ruleParts.push(it.spec);
+        if (it.description) ruleParts.push('含說明');
+        if (it.min_qty > 0) ruleParts.push(`滿${it.min_qty}成團`);
+        if (it.box_multiple >= 2) ruleParts.push(`每${it.box_multiple}成箱`);
+        if (it.limit_qty > 0) ruleParts.push(`限量${it.limit_qty}`);
+        const advSummary = ruleParts.length ? ruleParts.join('・') : '無限制';
+        const isAdvOpen = Boolean(state.expandedAdv[idx]);
+        const previewThumb = it.image_url || getThemeDefaultSvg(eg.theme || 'fruit');
 
         return `
         <div class="edit-item-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
-            <strong style="font-size:13px;color:var(--primary-dark);">📦 品項 #${idx + 1}（未填品名將自動略過）</strong>
-            <button class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})">刪除</button>
+            <strong style="font-size:13px;color:var(--primary-dark);">品項 #${idx + 1}（未填品名將自動略過）</strong>
+            <button class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})">${ICONS.trash} 刪除</button>
           </div>
-          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
-            ${it.image_url
-              ? `<img class="item-thumb" style="width:54px;height:54px;" src="${escapeHtml(it.image_url)}" />`
-              : `<div class="item-thumb" style="width:54px;height:54px;font-size:26px;">${getFruitEmoji(it.name)}</div>`}
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
+            <img class="item-thumb" style="width:56px;height:56px;" src="${escapeHtml(previewThumb)}" alt="" />
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <label class="btn btn-outline btn-sm" style="margin:0;">
-                📷 上傳照片
+                ${ICONS.upload} 上傳
                 <input type="file" accept="image/*" style="display:none;" onchange="handleUploadPhoto(event, ${idx})" />
               </label>
-              <button class="btn btn-accent btn-sm" onclick="openPresetGallery(${idx})">🎨 範例圖庫</button>
-              <button class="btn btn-primary btn-sm" onclick="handleAiPhoto(${idx})">✨ AI 配圖</button>
+              <button type="button" class="btn btn-accent btn-sm" onclick="openPresetGallery(${idx})">${ICONS.gallery} 範例圖庫</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="handleAiPhoto(${idx})">${ICONS.sparkle} AI配圖</button>
             </div>
           </div>
           <div class="input-grid" style="margin-bottom:6px;">
-            <div class="field"><label>${isDrinkTheme ? '飲料品名 *' : '品名 *'}</label><input value="${escapeHtml(it.name)}" oninput="state.editingGroup.items[${idx}].name=this.value" placeholder="${isDrinkTheme ? '例：珍珠奶茶' : '例：草莓白櫻桃'}" /></div>
-            <div class="field"><label>${isDrinkTheme ? '杯型／容量' : '規格'}</label><input value="${escapeHtml(it.spec || '')}" oninput="state.editingGroup.items[${idx}].spec=this.value" placeholder="${isDrinkTheme ? '例：L 大杯' : '例：500g/盒'}" /></div>
-          </div>
-          ${isDrinkTheme ? '<div class="badge badge-green" style="margin-bottom:8px;">🧋 飲料模式：買家點單自動附「糖度（正常～無糖）＋ 冰塊（正常～熱）」選單</div>' : ''}
-          <div class="field" style="margin-bottom:6px;">
-            <label>📝 商品特別說明／備註（買家點進去可看完整說明）</label>
-            <textarea rows="2" oninput="state.editingGroup.items[${idx}].description=this.value" placeholder="例：日本空運直送、需冷藏保存，建議到貨當天領取！">${escapeHtml(it.description || '')}</textarea>
-          </div>
-          <div class="input-grid" style="margin-bottom:4px;">
+            <div class="field"><label>${isDrinkTheme ? '飲料品名 *' : '品名 *'}</label><input value="${escapeHtml(it.name)}" oninput="state.editingGroup.items[${idx}].name=this.value" placeholder="${isDrinkTheme ? '例：黑糖珍珠鮮奶' : '例：草莓白櫻桃'}" /></div>
             <div class="field"><label>單價($) *</label><input type="number" value="${it.price}" oninput="state.editingGroup.items[${idx}].price=Number(this.value)||0" /></div>
-            <div class="field"><label>限量上限（0=不限）</label><input type="number" value="${it.limit_qty || 0}" oninput="state.editingGroup.items[${idx}].limit_qty=Number(this.value)||0; updateRuleHint(${idx})" /></div>
           </div>
-          <div class="threshold-box">
-            <div style="font-size:11px;font-weight:900;color:var(--primary-dark);margin-bottom:6px;">📦 成單門檻設定（選填，留 0 代表不限制）</div>
-            <div class="input-grid">
-              <div class="field"><label>最低成團件數</label><input type="number" min="0" value="${it.min_qty || 0}" oninput="state.editingGroup.items[${idx}].min_qty=Number(this.value)||0; updateRuleHint(${idx})" placeholder="例：10" /></div>
-              <div class="field"><label>每箱倍數（如 4、8、12）</label><input type="number" min="0" value="${it.box_multiple || 0}" oninput="state.editingGroup.items[${idx}].box_multiple=Number(this.value)||0; updateRuleHint(${idx})" placeholder="例：4" /></div>
+          ${isDrinkTheme ? `
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <span style="font-size:11px;font-weight:700;color:var(--muted);">預設杯型（買家畫面顯示括弧 L/M，不可自改）</span>
+              <div class="size-toggle">
+                <button type="button" class="size-btn ${it.spec === 'L' ? 'active' : ''}" onclick="setDraftDrinkSize(${idx}, 'L')">L 大杯</button>
+                <button type="button" class="size-btn ${it.spec === 'M' ? 'active' : ''}" onclick="setDraftDrinkSize(${idx}, 'M')">M 中杯</button>
+              </div>
             </div>
-            <div id="ruleHint_${idx}" style="font-size:11px;color:var(--muted);margin-top:5px;">目前規則：${ruleSummary}</div>
+          ` : ''}
+          <button type="button" class="adv-toggle" onclick="toggleAdvPanel(${idx})">
+            <span>${ICONS.sliders} 進階設定（${isDrinkTheme ? '說明 / 限量 / 成團倍數' : '規格 / 說明 / 限量 / 成團倍數'}）</span>
+            <span style="font-size:11px;opacity:0.85;">${escapeHtml(advSummary)} ${isAdvOpen ? '▴' : '▾'}</span>
+          </button>
+          <div class="adv-panel ${isAdvOpen ? '' : 'hidden'}">
+            ${!isDrinkTheme ? `<div class="field" style="margin-bottom:6px;"><label>規格</label><input value="${escapeHtml(it.spec || '')}" oninput="state.editingGroup.items[${idx}].spec=this.value" placeholder="例：500g/盒、4顆/組" /></div>` : ''}
+            <div class="field" style="margin-bottom:6px;">
+              <label>商品特別說明／備註（買家點進去可看完整說明）</label>
+              <textarea rows="2" oninput="state.editingGroup.items[${idx}].description=this.value" placeholder="例：日本空運直送、需冷藏保存，建議到貨當天領取！">${escapeHtml(it.description || '')}</textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+              <div class="field"><label>限量(0不限)</label><input type="number" min="0" value="${it.limit_qty || 0}" oninput="state.editingGroup.items[${idx}].limit_qty=Number(this.value)||0" /></div>
+              <div class="field"><label>最低成團數</label><input type="number" min="0" value="${it.min_qty || 0}" oninput="state.editingGroup.items[${idx}].min_qty=Number(this.value)||0" placeholder="例:10" /></div>
+              <div class="field"><label>每箱倍數</label><input type="number" min="0" value="${it.box_multiple || 0}" oninput="state.editingGroup.items[${idx}].box_multiple=Number(this.value)||0" placeholder="例:4" /></div>
+            </div>
           </div>
         </div>`;
       }).join('');
@@ -2099,7 +2313,8 @@
           </div>
           ${itemsHtml}
           <button class="btn btn-outline btn-block" style="margin-bottom:10px;" onclick="addDraftItem()">＋ 新增空白品項</button>
-          <button class="btn btn-primary btn-block" onclick="saveGroupForm()">💾 發布／儲存並複製 LINE 開團文案</button>
+          <button class="btn btn-primary btn-block" onclick="saveGroupForm()">💾 儲存並發布（複製 LINE 開團文案）</button>
+          ${eg.group_id ? `<button class="btn btn-danger btn-block" style="margin-top:10px;" onclick="deleteCurrentGroup()">${ICONS.trash} 刪除／下架此團購</button>` : ''}
         </div>
       `;
     }
@@ -2223,8 +2438,40 @@
     }
 
     function setDrinkOption(itemId, key, val) {
-      if (!state.draftOptions[itemId]) state.draftOptions[itemId] = { sugar: DRINK_SUGARS[0], ice: DRINK_ICES[0] };
+      if (!state.draftOptions[itemId]) state.draftOptions[itemId] = { sugar: '3分微糖', ice: '微冰' };
       state.draftOptions[itemId][key] = val;
+      renderOrderView(getActiveGroup());
+    }
+
+    function setDraftDrinkSize(idx, size) {
+      if (!state.editingGroup || !state.editingGroup.items[idx]) return;
+      state.editingGroup.items[idx].spec = size;
+      renderAdminGroupEditor(getActiveGroup());
+    }
+
+    function toggleAdvPanel(idx) {
+      state.expandedAdv[idx] = !state.expandedAdv[idx];
+      renderAdminGroupEditor(getActiveGroup());
+    }
+
+    async function deleteCurrentGroup() {
+      const g = getActiveGroup();
+      if (!g) return;
+      if (!confirm('確定要刪除／下架「' + g.title + '」嗎？\n\n下架後買家將無法再看到此團，資料仍會安全封存在 Google Sheets 備查。')) return;
+      if (IS_DEMO) {
+        state.groups = state.groups.filter(x => x.group_id !== g.group_id);
+        state.activeGroupId = state.groups[0] ? state.groups[0].group_id : '';
+        state.editingGroup = null;
+        renderAll();
+        showToast('🗑️ 已刪除／下架該團購');
+        return;
+      }
+      try {
+        await apiCall('hostToggleStatus', { groupId: g.group_id, subType: 'groupStatus', status: 'ARCHIVED' });
+        state.editingGroup = null;
+        showToast('🗑️ 已刪除／下架該團購');
+        await refreshFromServer();
+      } catch (e) { showToast('❌ ' + e.message); }
     }
 
     function openPresetGallery(idx) {
@@ -2378,13 +2625,12 @@
         rules.push(rem === 0 ? '🔥 已售完' : `🔥 限量剩 ${rem} 件`);
       }
 
-      const imgHtml = it.image_url
-        ? `<img src="${escapeHtml(it.image_url)}" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />`
-        : `<div style="width:100%;height:150px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:12px;">${getFruitEmoji(it.name)}</div>`;
+      const imgSrc = it.image_url || getThemeDefaultSvg(g.theme);
+      const imgHtml = `<img src="${escapeHtml(imgSrc)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />`;
 
       document.getElementById('itemDetailBody').innerHTML = `
         <div class="card-title">
-          <span>${escapeHtml(it.name)}</span>
+          <span>${escapeHtml(formatItemDisplayName(g, it))}</span>
           <button class="btn btn-outline btn-sm" onclick="closeModal('itemDetailModal')">✕</button>
         </div>
         ${imgHtml}
@@ -2409,6 +2655,11 @@
     function selectDraftTheme(themeKey) {
       if (!state.editingGroup) return;
       state.editingGroup.theme = themeKey;
+      if (themeKey === 'drink') {
+        state.editingGroup.items.forEach(it => {
+          if (it.spec !== 'L' && it.spec !== 'M') it.spec = 'L';
+        });
+      }
       applyTheme(themeKey);
       renderAdminGroupEditor(getActiveGroup());
     }
