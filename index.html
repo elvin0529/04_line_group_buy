@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <!--
   04_line_group_buy - LINE 團購統計與開團系統 (LINE LIFF 前端單頁)
-  目前版號：v0.8.1（最後更新：2026-12-12）
+  目前版號：v0.8.3（最後更新：2026-12-13）
 
   【近期版次更新紀錄】
+  - v0.8.3 (2026-12-13)：買家頁新增款式 A 品牌抬頭「RT-好康團購逗相報 · v0.8.3」；總計金額右移緊貼送出鈕並優化字體比例；LINE Pay 預設不打勾（灰淡／亮綠切換）＋預設「請 LINE Pay 給團主」；常用帶入升級雙軌制（標題批次＋各品項單格快選）；5 大類順序改為水果/甜點/飲料/零食/其他並美化。
   - v0.8.1 (2026-12-12)：常用商品改為單一內嵌彈窗一次改品名/規格/單價並限制顯示最近 12 筆；Excel 匯出同步存 Drive 並提供外部瀏覽器下載（解決手機 LINE 擋下載）；開團文案新增總院/癌醫放腫群組限用備註。
   - v0.8.0 (2026-12-12)：全站用語統一為「團主」；LINE Pay 說明可手動編輯；甜度精簡為無糖/1/3/5/7/正常並採手機對稱 3×2／6 格網格；飲料備註改小括弧；主管理者新增「歷史封存團購一鍵還原」；輸入框 16px 防 iOS 自動縮放。
   - v0.7.0 (2026-12-12)：常用商品庫依類別多選與編輯；AI 配圖限主管理者；正式 LINE Pay 徽章；合作金庫 006 預設；純件數叫貨單；手動結單確認視窗。
@@ -140,7 +141,33 @@
     }
     .demo-bar select option { color: #111; }
 
-    /* 頂部標頭（買家淺色 vs 團主深藍控制台語境分離） */
+    /* 款式 A：頂部品牌微抬頭列（RT-好康團購逗相報 ＋ 自動版號） */
+    .brand-bar {
+      background: linear-gradient(90deg, #FDF0E4 0%, #FCE7D6 100%);
+      border-bottom: 1px solid #F0D6BE;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-bar-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #8C3B1A;
+      letter-spacing: 0.3px;
+    }
+    .brand-ver-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #E8C7AA;
+      color: #7A6357;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 頂部標頭（買家淺色 vs 團主深棕控制台語境分離） */
     .top-header {
       background: var(--surface);
       padding: 14px 16px 10px;
@@ -294,33 +321,47 @@
       margin-bottom: 12px;
     }
 
-    /* 主題選擇卡片 */
+    /* 主題選擇卡片（微立體圓角膠囊美化） */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .theme-chip {
-      border: 2px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 7px 4px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 9px 4px 8px;
       text-align: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      color: var(--text);
+      color: var(--muted);
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
     .theme-chip.active {
       border-color: var(--primary);
-      background: var(--primary-light);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--primary-light) 100%);
       color: var(--primary-dark);
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 93, 57, 0.16);
+    }
+    .theme-chip.active::after {
+      content: '';
+      display: block;
+      width: 14px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--primary);
+      margin: 4px auto 0;
     }
     .theme-dot {
       display: block;
-      font-size: 18px;
-      margin-bottom: 2px;
+      font-size: 20px;
+      margin-bottom: 3px;
     }
 
     /* 付款方式 3 選 1 視覺卡片 */
@@ -643,7 +684,7 @@
     }
     .box-bar-fill.almost { background: var(--accent); }
 
-    /* 底部懸浮高對比總計條（白底暖金邊框 + 超醒目件數與大紅總價） */
+    /* 底部懸浮高對比總計條（件數居左、總計金額右移緊貼送出鈕、黃金結帳動線） */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -658,25 +699,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       z-index: 30;
       box-shadow: 0 -6px 24px rgba(166, 61, 31, 0.14);
     }
     .footer-qty-pill {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #F2C9B2;
+      font-size: 12px;
       font-weight: 900;
-      padding: 2px 9px;
+      padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+    .footer-right-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+    .footer-total-wrap {
+      text-align: right;
+      line-height: 1.15;
+    }
+    .footer-total-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
     }
     .footer-total {
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 900;
       color: var(--danger);
-      line-height: 1.2;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
     }
     .footer-sub { font-size: 11px; color: var(--muted); }
     .btn-submit {
@@ -684,7 +744,7 @@
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 13px 22px;
+      padding: 13px 20px;
       font-size: 15px;
       font-weight: 900;
       cursor: pointer;
@@ -992,12 +1052,27 @@
       line-height: 1.2;
       vertical-align: middle;
     }
+    .linepay-badge.is-off {
+      background: #B8B5B0;
+      color: #FFFFFF;
+    }
     .pay-section-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
       margin-bottom: 8px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .pay-section-box.linepay-off {
+      background: #F4F3F1;
+      border-color: #DFDCD7;
+      opacity: 0.72;
+    }
+    .pay-section-box.linepay-on {
+      background: #F2FBF5;
+      border-color: #9EE0B5;
+      opacity: 1;
     }
 
     /* Modal 彈窗 */
@@ -1051,6 +1126,12 @@
         <option value="HOST">🧑‍💼 授權開團人（同事）</option>
         <option value="MEMBER">🛒 一般團員（佳欣）</option>
       </select>
+    </div>
+
+    <!-- 款式 A：頂部品牌微抬頭列（買家模式顯示，團主控制台自動隱藏） -->
+    <div id="brandBar" class="brand-bar">
+      <span class="brand-bar-title">☀️ RT-好康團購逗相報</span>
+      <span id="brandVerPill" class="brand-ver-pill">v0.8.3</span>
     </div>
 
     <!-- 頂部標頭 -->
@@ -1165,13 +1246,16 @@
       </section>
     </main>
 
-    <!-- 底部懸浮高對比總計條 -->
+    <!-- 底部懸浮高對比總計條（總計金額右移緊貼送出鈕） -->
     <footer id="stickyFooter" class="sticky-footer">
-      <div>
-        <div id="footerQtyPill" class="footer-qty-pill">已選 0 件</div>
-        <div id="footerSummary" class="footer-total">總計 $0</div>
+      <div id="footerQtyPill" class="footer-qty-pill">已選 0 件</div>
+      <div class="footer-right-group">
+        <div class="footer-total-wrap">
+          <span class="footer-total-label">總計</span>
+          <div id="footerSummary" class="footer-total">$0</div>
+        </div>
+        <button id="btnSubmitOrder" class="btn-submit" onclick="submitMyOrder()">送出訂單 →</button>
       </div>
-      <button id="btnSubmitOrder" class="btn-submit" onclick="submitMyOrder()">送出訂單 →</button>
     </footer>
   </div>
 
@@ -1360,12 +1444,15 @@
     // ============================================================
     // 2. 全域狀態
     // ============================================================
+    const APP_VERSION = 'v0.8.3';
+
+    // 5 大類別順序：水果 ➔ 甜點 ➔ 飲料 ➔ 零食 ➔ 其他
     const THEME_PRESETS = {
       fruit:   { icon: '🍎', label: '水果', nameHint: '例：青森蘋果', specHint: '例：600g/盒、4顆/組' },
       dessert: { icon: '🍰', label: '甜點', nameHint: '例：草莓生乳捲', specHint: '例：1條、6入/盒、1片' },
-      snack:   { icon: '🍪', label: '零食', nameHint: '例：手工曲奇餅乾', specHint: '例：1罐、200g/包、12包/箱' },
       drink:   { icon: '🧋', label: '飲料', nameHint: '例：黑糖珍珠鮮奶', specHint: 'L 大杯 / M 中杯' },
-      daily:   { icon: '🧺', label: '日用', nameHint: '例：抽取式衛生紙', specHint: '例：1串、1箱(60包)' },
+      snack:   { icon: '🍪', label: '零食', nameHint: '例：手工曲奇餅乾', specHint: '例：1罐、200g/包、12包/箱' },
+      daily:   { icon: '📦', label: '其他', nameHint: '例：團購精選好物', specHint: '例：1組、1盒、1箱' },
     };
 
     const ICONS = {
@@ -1497,7 +1584,7 @@
         defaultBankCode: '006',
         defaultBankAccount: '123456789012',
         defaultBankInfo: '(006) 123456789012',
-        defaultEnableLinePay: true,
+        defaultEnableLinePay: false,
         defaultLinePayInfo: '請 LINE Pay 給團主',
       },
       groups: [],
@@ -1828,7 +1915,13 @@
       applyTheme(activeTheme);
       const themeIcon = (THEME_PRESETS[activeTheme] || THEME_PRESETS.fruit).icon;
 
-      // Header（買家主題色 vs 團主深藍控制台語境分離）
+      // 款式 A 頂部品牌微抬頭（買家頁顯示、團主控制台隱藏）
+      const brandBar = document.getElementById('brandBar');
+      if (brandBar) brandBar.classList.toggle('hidden', state.adminMode);
+      const verEl = document.getElementById('brandVerPill');
+      if (verEl) verEl.textContent = APP_VERSION;
+
+      // Header（買家主題色 vs 團主深棕控制台語境分離）
       const headerEl = document.getElementById('topHeader');
       headerEl.classList.toggle('admin-mode', state.adminMode);
       const titleEl = document.getElementById('headerTitle');
@@ -2080,7 +2173,7 @@
       });
       const unit = g.theme === 'drink' ? '杯' : '件';
       document.getElementById('footerQtyPill').textContent = `已選 ${qty} ${unit}`;
-      document.getElementById('footerSummary').textContent = `總計 $${amt.toLocaleString()}`;
+      document.getElementById('footerSummary').textContent = `$${amt.toLocaleString()}`;
       const myOrder = getMyOrder(g);
       const btn = document.getElementById('btnSubmitOrder');
       btn.disabled = g.is_locked;
@@ -2495,9 +2588,12 @@
 
         return `
         <div class="edit-item-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
-            <strong style="font-size:13px;color:var(--primary-dark);">品項 #${idx + 1}（未填品名將自動略過）</strong>
-            <button class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})">${ICONS.trash} 刪除</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);gap:6px;">
+            <strong style="font-size:13px;color:var(--primary-dark);">品項 #${idx + 1}（空白自動略過）</strong>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal(${idx})">📂 帶入常用</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})">${ICONS.trash} 刪除</button>
+            </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
             <img class="item-thumb" style="width:56px;height:56px;" src="${escapeHtml(previewThumb)}" alt="" />
@@ -2593,18 +2689,18 @@
             </div>
           </div>
 
-          <div class="pay-section-box" style="background:#F3FBF6;border-color:#C3E6CE;">
+          <div class="pay-section-box ${eg.enable_line_pay === true ? 'linepay-on' : 'linepay-off'}">
             <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:700;cursor:pointer;">
-              <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:#06C755;" ${eg.enable_line_pay !== false ? 'checked' : ''} onchange="state.editingGroup.enable_line_pay=this.checked; renderAdminGroupEditor(getActiveGroup())" />
+              <input type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:#06C755;" ${eg.enable_line_pay === true ? 'checked' : ''} onchange="state.editingGroup.enable_line_pay=this.checked; renderAdminGroupEditor(getActiveGroup())" />
               <span>
-                <span class="linepay-badge" style="margin-right:6px;">LINE Pay</span> 開放 LINE Pay 收款
-                <div style="font-size:11px;font-weight:400;color:#3F6B4E;margin-top:3px;">勾選後，買家付款頁才會顯示 LINE Pay 選項</div>
+                <span class="linepay-badge ${eg.enable_line_pay === true ? '' : 'is-off'}" style="margin-right:6px;">LINE Pay</span> 開放 LINE Pay 收款
+                <div style="font-size:11px;font-weight:400;color:${eg.enable_line_pay === true ? '#3F6B4E' : '#7A7672'};margin-top:3px;">${eg.enable_line_pay === true ? '已開放：買家付款頁將顯示 LINE Pay 選項' : '未勾選（關閉中）：勾選後買家才看得到 LINE Pay'}</div>
               </span>
             </label>
-            ${eg.enable_line_pay !== false ? `
+            ${eg.enable_line_pay === true ? `
               <div class="field" style="margin-top:8px;">
                 <label>LINE Pay 顯示說明（可手動修改）</label>
-                <input value="${escapeHtml(eg.line_pay_info || '請 LINE Pay 給團主，轉帳後請勾選確認')}" oninput="state.editingGroup.line_pay_info=this.value" placeholder="請 LINE Pay 給團主，轉帳後請勾選確認" />
+                <input value="${escapeHtml(eg.line_pay_info || '請 LINE Pay 給團主')}" oninput="state.editingGroup.line_pay_info=this.value" placeholder="請 LINE Pay 給團主" />
               </div>` : ''}
           </div>
 
@@ -2615,7 +2711,7 @@
 
           <div class="card-title" style="margin-top:12px;flex-wrap:wrap;gap:6px;">
             <span>品項清單（${eg.items.length} 項）</span>
-            <button class="btn btn-outline btn-sm" onclick="openCatalogModal()">📂 從常用帶入（${themeMeta.icon} ${themeMeta.label}）</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal(-1)">⚡ 批次帶入常用（${themeMeta.icon} ${themeMeta.label}）</button>
           </div>
           ${itemsHtml}
           <button class="btn btn-outline btn-block" style="margin-bottom:10px;" onclick="addDraftItem()">＋ 新增空白品項</button>
@@ -3079,7 +3175,7 @@
         bank_code: state.features.defaultBankCode || '',
         bank_account: state.features.defaultBankAccount || '',
         bank_info: state.features.defaultBankInfo || '',
-        enable_line_pay: state.features.defaultEnableLinePay !== false,
+        enable_line_pay: state.features.defaultEnableLinePay === true,
         line_pay_info: state.features.defaultLinePayInfo || '請 LINE Pay 給團主',
         pickup_info: '',
         theme: themeKey || 'fruit',
@@ -3165,21 +3261,37 @@
       renderAdminGroupEditor(getActiveGroup());
     }
 
-    function openCatalogModal() {
+    let _catalogSlotIdx = -1; // -1=批次多選模式, >=0=單格原地填入該品項
+
+    function openCatalogModal(slotIdx) {
+      _catalogSlotIdx = (typeof slotIdx === 'number') ? slotIdx : -1;
+      const isSingleSlot = _catalogSlotIdx >= 0;
       const curTheme = (state.editingGroup && state.editingGroup.theme) || 'fruit';
       const meta = THEME_PRESETS[curTheme] || THEME_PRESETS.fruit;
-      // 僅顯示同類別最近使用的前 12 筆
       const filtered = state.catalog.filter(c => (c.theme || 'fruit') === curTheme).slice(0, 12);
       const latestSameGroup = state.groups.find(gr => (gr.theme || 'fruit') === curTheme);
       const list = document.getElementById('catalogList');
 
       let html = '';
-      if (latestSameGroup) {
+      if (!isSingleSlot && latestSameGroup) {
         html += `<button class="btn btn-accent btn-block btn-sm" style="margin-bottom:10px;" onclick="importFromLatestSameTheme('${latestSameGroup.group_id}')">⚡ 一鍵帶入最近一次${meta.label}團（${escapeHtml(latestSameGroup.title)}・${latestSameGroup.items.length} 項）</button>`;
       }
 
       if (!filtered.length) {
         html += `<div style="color:var(--muted);font-size:13px;padding:12px 0;text-align:center;">尚無「${meta.icon} ${meta.label}」類別的常用商品，開團一次後會自動記錄在這裡！</div>`;
+      } else if (isSingleSlot) {
+        html += `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">點選任一「${meta.icon} ${meta.label}」常用商品，立即填入<strong>品項 #${_catalogSlotIdx + 1}</strong>：</div>`;
+        html += filtered.map(c => `
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <div style="flex:1;min-width:0;">
+              <strong>${escapeHtml(c.name)}</strong> <span style="font-size:12px;color:var(--muted);">${escapeHtml(c.spec || '')}</span>
+              <div style="color:var(--primary);font-weight:700;font-size:12px;">$${c.price}${c.box_multiple ? '｜每滿' + c.box_multiple + '件成單' : ''}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="fillSingleCatalogSlot('${escapeJs(c.catalog_id)}')">選用</button>
+            <button class="btn btn-outline btn-sm" onclick="editCatalogItem('${escapeJs(c.catalog_id)}')">改</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCatalogItem('${escapeJs(c.catalog_id)}')">刪</button>
+          </div>
+        `).join('');
       } else {
         html += `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">顯示最近 ${filtered.length} 筆（上限 12 筆），可勾選多項一次帶入或修改：</div>`;
         html += filtered.map(c => `
@@ -3197,6 +3309,26 @@
       }
       list.innerHTML = html;
       document.getElementById('catalogModal').classList.add('open');
+    }
+
+    function fillSingleCatalogSlot(catalogId) {
+      const c = state.catalog.find(x => x.catalog_id === catalogId);
+      if (!c || _catalogSlotIdx < 0 || !state.editingGroup || !state.editingGroup.items[_catalogSlotIdx]) return;
+      const oldItemId = state.editingGroup.items[_catalogSlotIdx].item_id || '';
+      state.editingGroup.items[_catalogSlotIdx] = {
+        item_id: oldItemId,
+        name: c.name,
+        spec: c.spec || '',
+        description: c.description || '',
+        price: c.price || 0,
+        limit_qty: 0,
+        min_qty: c.min_qty || 0,
+        box_multiple: c.box_multiple || 0,
+        image_url: c.image_url || '',
+      };
+      closeModal('catalogModal');
+      renderAdminGroupEditor(getActiveGroup());
+      showToast(`✅ 已填入品項 #${_catalogSlotIdx + 1}：${c.name}`);
     }
 
     function importFromLatestSameTheme(groupId) {
