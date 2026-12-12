@@ -58,17 +58,17 @@
       --banner-border: #EED09D;
       --border: #EBE0CC;
     }
-    body[data-theme="food"] {
-      --bg: #FBF6F0;
-      --bg-pattern: radial-gradient(circle at 90% 5%, rgba(184, 67, 46, 0.11) 0%, transparent 40%), radial-gradient(circle at 10% 22%, rgba(61, 122, 82, 0.09) 0%, transparent 36%);
-      --primary: #B8432E;
-      --primary-light: #FCECE9;
-      --primary-dark: #8A2E1E;
-      --accent: #3D7A52;
-      --accent-light: #E9F5ED;
-      --banner-bg: linear-gradient(135deg, #FFF2EE 0%, #FBE0D7 100%);
-      --banner-border: #F0C2B5;
-      --border: #ECE0D6;
+    body[data-theme="drink"] {
+      --bg: #FBF7F1;
+      --bg-pattern: radial-gradient(circle at 90% 5%, rgba(166, 106, 56, 0.13) 0%, transparent 42%), radial-gradient(circle at 8% 22%, rgba(74, 124, 89, 0.1) 0%, transparent 36%);
+      --primary: #7B4F2B;
+      --primary-light: #F5ECE3;
+      --primary-dark: #543318;
+      --accent: #3F7D58;
+      --accent-light: #E8F4EC;
+      --banner-bg: linear-gradient(135deg, #FBF2E6 0%, #F3E2CC 100%);
+      --banner-border: #DFC3A2;
+      --border: #E8DCCE;
     }
     body[data-theme="daily"] {
       --bg: #F4F7FA;
@@ -697,11 +697,66 @@
     }
 
     .edit-item-box {
+      border: 2px solid #DED6C9;
+      border-left: 5px solid var(--primary);
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .drink-opt-row {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .drink-opt-row select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #D5CEC2;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: inherit;
+      background: #FFFEFC;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-card {
       border: 1px solid var(--border);
-      background: var(--bg);
       border-radius: 12px;
-      padding: 10px;
+      padding: 8px 4px;
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .preset-card:hover { border-color: var(--primary); background: var(--primary-light); }
+    .preset-card img { width: 46px; height: 46px; border-radius: 10px; display: block; margin: 0 auto 4px; }
+    .linepay-check-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #B5E4C7;
+      background: #EEFBF2;
+      cursor: pointer;
       margin-bottom: 10px;
+    }
+    .linepay-check-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #06C755;
+      cursor: pointer;
     }
 
     /* Modal 彈窗 */
@@ -787,12 +842,12 @@
           </div>
           <div class="input-grid">
             <div class="field">
-              <label>本名／常用稱呼 *</label>
-              <input id="inputRealName" type="text" placeholder="例：佳欣、大王" />
+              <label>訂購人 *</label>
+              <input id="inputRealName" type="text" placeholder="小明" />
             </div>
             <div class="field">
               <label>備註（選填）</label>
-              <input id="inputNote" type="text" placeholder="例：敏娟代領" />
+              <input id="inputNote" type="text" placeholder="小胖代領" />
             </div>
           </div>
         </div>
@@ -892,6 +947,17 @@
     </div>
   </div>
 
+  <!-- 範例圖庫彈窗（台灣常見水果／甜點／零食／飲料） -->
+  <div id="presetGalleryModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>🎨 選擇範例商品圖片</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('presetGalleryModal')">✕</button>
+      </div>
+      <div id="presetGalleryBody"></div>
+    </div>
+  </div>
+
   <!-- 常用商品庫彈窗 -->
   <div id="catalogModal" class="modal-backdrop">
     <div class="modal-box">
@@ -927,17 +993,85 @@
       fruit:   { icon: '🍓', label: '水果', bannerIcon: '🍓' },
       dessert: { icon: '🍰', label: '甜點', bannerIcon: '🍰' },
       snack:   { icon: '🍪', label: '零食', bannerIcon: '🍪' },
-      food:    { icon: '🍱', label: '美食', bannerIcon: '🍱' },
+      drink:   { icon: '🧋', label: '飲料', bannerIcon: '🧋' },
       daily:   { icon: '🧺', label: '日用', bannerIcon: '🧺' },
     };
+
+    const DRINK_SUGARS = ['微糖', '無糖', '半糖', '少糖', '一分糖', '正常糖'];
+    const DRINK_ICES   = ['微冰', '去冰', '少冰', '正常冰', '完全去冰', '常溫', '溫', '熱'];
+
+    const PRESET_GALLERY = [
+      {
+        cat: '🍓 台灣常見水果',
+        items: [
+          { name: '甜柿', emoji: '🍊', bg1: '#FFEAD5', bg2: '#FFCFA3' },
+          { name: '草莓', emoji: '🍓', bg1: '#FFE2E6', bg2: '#FFB8C4' },
+          { name: '白櫻桃', emoji: '🍒', bg1: '#FFF0F3', bg2: '#FFD1DC' },
+          { name: '麝香葡萄', emoji: '🍇', bg1: '#EBF8E5', bg2: '#C7EBB8' },
+          { name: '芒果', emoji: '🥭', bg1: '#FFF2CC', bg2: '#FFD97D' },
+          { name: '水蜜桃', emoji: '🍑', bg1: '#FFE6DF', bg2: '#FFC2B3' },
+          { name: '蘋果', emoji: '🍎', bg1: '#FFE4E4', bg2: '#FFB8B8' },
+          { name: '鳳梨', emoji: '🍍', bg1: '#FFF5CC', bg2: '#FFE082' },
+          { name: '奇異果', emoji: '🥝', bg1: '#EAF6DF', bg2: '#C8E6AE' },
+          { name: '哈密瓜', emoji: '🍈', bg1: '#EEF8E6', bg2: '#CFEAC0' },
+          { name: '西瓜', emoji: '🍉', bg1: '#FFE4E8', bg2: '#FFBAC6' },
+          { name: '水梨', emoji: '🍐', bg1: '#F4F7DD', bg2: '#DCE6A8' },
+        ],
+      },
+      {
+        cat: '🍰 蛋糕與甜點',
+        items: [
+          { name: '草莓蛋糕', emoji: '🍰', bg1: '#FFE9EE', bg2: '#FFC9D6' },
+          { name: '生乳捲', emoji: '🍥', bg1: '#FFF5E6', bg2: '#FFE0B5' },
+          { name: '杯子蛋糕', emoji: '🧁', bg1: '#FCEBF5', bg2: '#F5C6E2' },
+          { name: '布丁', emoji: '🍮', bg1: '#FFF4D4', bg2: '#FFE099' },
+          { name: '可頌/麵包', emoji: '🥐', bg1: '#FBF0DF', bg2: '#F0D4AA' },
+          { name: '甜甜圈', emoji: '🍩', bg1: '#FCE8E8', bg2: '#F5C4C4' },
+          { name: '鬆餅', emoji: '🧇', bg1: '#FFF2DC', bg2: '#F7D9A8' },
+          { name: '蛋塔/派', emoji: '🥧', bg1: '#FBEED8', bg2: '#EED2A4' },
+        ],
+      },
+      {
+        cat: '🍪 辦公零食點心',
+        items: [
+          { name: '曲奇餅乾', emoji: '🍪', bg1: '#F8ECDC', bg2: '#EBD0B0' },
+          { name: '巧克力', emoji: '🍫', bg1: '#EFE2DA', bg2: '#D8BEB0' },
+          { name: '堅果', emoji: '🥜', bg1: '#F7EEDF', bg2: '#E6D2B5' },
+          { name: '爆米花', emoji: '🍿', bg1: '#FFF5D6', bg2: '#FFE299' },
+          { name: '仙貝/米果', emoji: '🍘', bg1: '#F6EEE0', bg2: '#E5D3B3' },
+          { name: '糖果', emoji: '🍬', bg1: '#FCEAF6', bg2: '#F4C6E6' },
+          { name: '洋芋片', emoji: '🥔', bg1: '#FFF3D9', bg2: '#F7DB9C' },
+          { name: '蜂蜜/果醬', emoji: '🍯', bg1: '#FFF1CC', bg2: '#FFD97D' },
+        ],
+      },
+      {
+        cat: '🧋 手搖飲料',
+        items: [
+          { name: '珍珠奶茶', emoji: '🧋', bg1: '#F5E8DC', bg2: '#E2C8B0' },
+          { name: '冰拿鐵', emoji: '☕', bg1: '#EFE5DC', bg2: '#D8C2AE' },
+          { name: '純茶/綠茶', emoji: '🍵', bg1: '#E9F4E5', bg2: '#C5E2BA' },
+          { name: '水果茶', emoji: '🍹', bg1: '#FFF0DF', bg2: '#FFD3A6' },
+        ],
+      },
+    ];
+
+    function buildPresetSvgUrl(emoji, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+        `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>` +
+        `<rect width="240" height="240" rx="36" fill="url(#g)"/>` +
+        `<text x="120" y="150" font-size="112" text-anchor="middle">${emoji}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
 
     const state = {
       user: { userId: '', displayName: '', pictureUrl: '', realName: '', role: 'MEMBER' },
       features: {
         aiImageEnabled: true,
         aiImageSize: '512px',
-        defaultBankInfo: '(822) 1234-5678-9012（團長 Elvin）',
-        defaultLinePayInfo: 'LINE Pay 好友轉帳給團長 Elvin（手機 0912-345-678）',
+        defaultBankCode: '822',
+        defaultBankAccount: '1234-5678-9012',
+        defaultBankInfo: '(822) 1234-5678-9012',
+        defaultLinePayInfo: '已 LINE Pay 給團長',
       },
       groups: [],
       catalog: [],
@@ -949,7 +1083,9 @@
       adminTab: 'report',
       selectedPayMethod: 'LINE_PAY',
       draftQty: {},        // 當前買家選取的數量 { item_id: qty }
+      draftOptions: {},    // 飲料糖冰選項 { item_id: { sugar, ice } }
       editingGroup: null,  // 團長正在編輯/新建的團購表單
+      presetTargetIdx: -1, // 範例圖庫要套用的品項索引
     };
 
     // ============================================================
@@ -988,8 +1124,10 @@
             status: 'OPEN',
             is_locked: false,
             free_shipping_target: 30,
-            bank_info: '(822) 1234-5678-9012（團長 Elvin）',
-            line_pay_info: 'LINE Pay 好友轉帳給團長 Elvin（手機 0912-345-678）',
+            bank_code: '822',
+            bank_account: '1234-5678-9012',
+            bank_info: '(822) 1234-5678-9012',
+            line_pay_info: '已 LINE Pay 給團長',
             pickup_info: '預計週四 16:00 到貨｜3F 茶水間領取',
             theme: 'fruit',
             auto_lock: true,
@@ -1017,8 +1155,10 @@
             status: 'OPEN',
             is_locked: false,
             free_shipping_target: 15,
-            bank_info: '(004) 9876-5432-1098（小美）',
-            line_pay_info: 'LINE Pay 好友轉帳給小美',
+            bank_code: '004',
+            bank_account: '9876-5432-1098',
+            bank_info: '(004) 9876-5432-1098',
+            line_pay_info: '已 LINE Pay 給團長',
             pickup_info: '預計週五下午到貨｜小美座位領取',
             theme: 'dessert',
             auto_lock: true,
@@ -1172,15 +1312,39 @@
       const g = getActiveGroup();
       const myOrder = getMyOrder(g);
       state.draftQty = {};
+      state.draftOptions = {};
       if (g) {
         g.items.forEach(it => {
           state.draftQty[it.item_id] = (myOrder && myOrder.items[it.item_id]) ? Number(myOrder.items[it.item_id]) : 0;
+          const savedOpt = (myOrder && myOrder.item_options && myOrder.item_options[it.item_id]) || {};
+          state.draftOptions[it.item_id] = {
+            sugar: savedOpt.sugar || DRINK_SUGARS[0],
+            ice: savedOpt.ice || DRINK_ICES[0],
+          };
         });
       }
       const nameInput = document.getElementById('inputRealName');
       const noteInput = document.getElementById('inputNote');
       nameInput.value = (myOrder && myOrder.real_name) || state.user.realName || '';
       noteInput.value = (myOrder && myOrder.note) || '';
+    }
+
+    function formatItemOptLabel(g, order, itemId) {
+      if (!g || g.theme !== 'drink') return '';
+      const opt = order && order.item_options && order.item_options[itemId];
+      if (!opt || (!opt.sugar && !opt.ice)) return '';
+      return ` [${opt.sugar || ''}${opt.sugar && opt.ice ? '/' : ''}${opt.ice || ''}]`;
+    }
+
+    function getGroupBankParts(g) {
+      const code = String((g && g.bank_code) || '').trim();
+      const acc = String((g && g.bank_account) || '').trim();
+      if (code || acc) return { code, account: acc };
+      // 向後相容舊格式 "(822) 1234-5678-9012"
+      const raw = String((g && g.bank_info) || '').trim();
+      const m = raw.match(/^\(?(\d{3})\)?\s*(.+)$/);
+      if (m) return { code: m[1], account: m[2].trim() };
+      return { code: '', account: raw };
     }
 
     // 依品名自動配對免費水果／美食 Emoji 縮圖
@@ -1392,6 +1556,27 @@
              <button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">🔍 查看照片與完整說明 ▸</button>`
           : (it.image_url ? `<button class="item-detail-link" onclick="openItemDetail('${it.item_id}')">🔍 放大看照片 ▸</button>` : '');
 
+        // 飲料模式糖度與冰度選單
+        let drinkOptHtml = '';
+        if (g.theme === 'drink') {
+          const curOpt = state.draftOptions[it.item_id] || { sugar: DRINK_SUGARS[0], ice: DRINK_ICES[0] };
+          drinkOptHtml = `
+            <div class="drink-opt-row">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">🍬 甜度</div>
+                <select ${g.is_locked ? 'disabled' : ''} onchange="setDrinkOption('${it.item_id}', 'sugar', this.value)">
+                  ${DRINK_SUGARS.map(s => `<option value="${s}" ${curOpt.sugar === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">🧊 冰塊</div>
+                <select ${g.is_locked ? 'disabled' : ''} onchange="setDrinkOption('${it.item_id}', 'ice', this.value)">
+                  ${DRINK_ICES.map(ic => `<option value="${ic}" ${curOpt.ice === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+                </select>
+              </div>
+            </div>`;
+        }
+
         return `
           <div class="item-card">
             <div class="item-top">
@@ -1411,6 +1596,7 @@
                 <button class="step-btn step-plus" ${!canPlus ? 'disabled' : ''} onclick="adjustQty('${it.item_id}', 1)">+</button>
               </div>
             </div>
+            ${drinkOptHtml}
             ${boxHtml}
           </div>`;
       }).join('');
@@ -1467,7 +1653,7 @@
           const isMe = o.line_user_id === state.user.userId;
           const desc = Object.keys(o.items).map(iid => {
             const it = itemMap[iid];
-            return it ? `${it.name}${it.spec ? '(' + it.spec + ')' : ''}×${o.items[iid]}` : '';
+            return it ? `${it.name}${it.spec ? '(' + it.spec + ')' : ''}${formatItemOptLabel(g, o, iid)}×${o.items[iid]}` : '';
           }).filter(Boolean).join('、');
           const nameLabel = `${escapeHtml(o.real_name)}${o.line_name && o.line_name !== o.real_name ? ' (' + escapeHtml(o.line_name) + ')' : ''}`;
           return `
@@ -1487,7 +1673,7 @@
         listEl.innerHTML = g.items.map(it => {
           const buyers = g.orders
             .filter(o => (Number(o.items[it.item_id]) || 0) > 0)
-            .map(o => `${escapeHtml(o.real_name)}${o.note ? '(' + escapeHtml(o.note) + ')' : ''} × ${o.items[it.item_id]}`);
+            .map(o => `${escapeHtml(o.real_name)}${o.note ? '(' + escapeHtml(o.note) + ')' : ''}${escapeHtml(formatItemOptLabel(g, o, it.item_id))} × ${o.items[it.item_id]}`);
           return `
             <div class="card">
               <div class="card-title">
@@ -1533,33 +1719,45 @@
         state.selectedPayMethod = myOrder.payment_method;
       }
       const pm = state.selectedPayMethod || 'LINE_PAY';
+      const bankParts = getGroupBankParts(g);
+      const isLinePayChecked = myOrder.payment_method === 'LINE_PAY';
 
       let detailBoxHtml = '';
       if (pm === 'LINE_PAY') {
         detailBoxHtml = `
-          <div style="background:#EEFBF2;border:1px solid #C2EBD0;padding:10px;border-radius:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <span>💚 ${escapeHtml(g.line_pay_info || '請透過 LINE 好友轉帳給團長')}</span>
-            <button class="btn btn-primary btn-sm" onclick="copyText('${escapeJs(g.line_pay_info || '')}', '已複製 LINE Pay 資訊')">複製</button>
-          </div>
-          <div class="field" style="margin-bottom:12px;">
-            <label>LINE Pay 轉帳備註（選填）</label>
-            <input id="inputBankLast5" type="text" placeholder="例：已用 LINE Pay 轉帳" value="${escapeHtml(myOrder.payment_method === 'LINE_PAY' ? (myOrder.bank_last5 || '') : '')}" />
-          </div>`;
+          <label class="linepay-check-card">
+            <input type="checkbox" ${isLinePayChecked ? 'checked' : ''} onchange="toggleLinePayCheckbox(this.checked)" />
+            <div>
+              <div style="font-size:14px;font-weight:900;color:#166534;">已 LINE Pay 給團長</div>
+              <div style="font-size:11px;color:#3F6B4E;">勾選即自動回報，結團後仍可隨時取消或重新打勾</div>
+            </div>
+          </label>`;
       } else if (pm === 'TRANSFER') {
         detailBoxHtml = `
-          <div style="background:var(--bg);padding:10px;border-radius:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <span>🏦 ${escapeHtml(g.bank_info || '請洽團長')}</span>
-            <button class="btn btn-primary btn-sm" onclick="copyText('${escapeJs(g.bank_info || '')}', '已複製匯款帳號')">複製</button>
+          <div style="background:var(--bg);padding:11px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);">
+            <div style="display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;">
+              <div>
+                <div style="font-size:11px;color:var(--muted);font-weight:700;">銀行代碼</div>
+                <div style="font-size:15px;font-weight:900;color:var(--navy);">${escapeHtml(bankParts.code || '—')}</div>
+              </div>
+              <div style="min-width:0;">
+                <div style="font-size:11px;color:var(--muted);font-weight:700;">匯款帳號</div>
+                <div style="font-size:14px;font-weight:900;word-break:break-all;">${escapeHtml(bankParts.account || '請洽團長')}</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="copyText('${escapeJs(bankParts.account || '')}', '已複製匯款帳號')">複製</button>
+            </div>
           </div>
           <div class="field" style="margin-bottom:12px;">
             <label>匯款帳號後五碼 *</label>
             <input id="inputBankLast5" type="text" maxlength="5" placeholder="請輸入 5 碼數字" value="${escapeHtml(myOrder.payment_method === 'TRANSFER' ? (myOrder.bank_last5 || '') : '')}" />
-          </div>`;
+          </div>
+          <button class="btn btn-accent btn-block" onclick="submitPaymentReport()">確認並回報銀行匯款</button>`;
       } else {
         detailBoxHtml = `
           <div style="background:var(--warning-light);color:#8A5704;padding:10px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:12px;">
             💵 選擇現金自取時，取貨當天請盡量自備剛好的零錢喔！若方便也歡迎改用 LINE Pay 或轉帳～
-          </div>`;
+          </div>
+          <button class="btn btn-accent btn-block" onclick="submitPaymentReport()">確認並回報現金自取</button>`;
       }
 
       wrap.innerHTML = `
@@ -1598,7 +1796,6 @@
           </div>
 
           ${detailBoxHtml}
-          <button class="btn btn-accent btn-block" onclick="submitPaymentReport()">確認並回報付款方式</button>
         </div>
       `;
     }
@@ -1680,7 +1877,7 @@
           const buyerLabel = `${escapeHtml(o.real_name)}${o.note ? '<br><span style="font-size:10px;color:#666">(' + escapeHtml(o.note) + ')</span>' : ''}`;
           return `<tr>
             <td class="left">${idx === 0 ? '<strong>' + buyerLabel + '</strong>' : ''}</td>
-            <td class="left">${escapeHtml(it.name)}</td>
+            <td class="left">${escapeHtml(it.name)}${escapeHtml(formatItemOptLabel(g, o, iid))}</td>
             <td>${q}</td>
             <td>$${(q * it.price).toLocaleString()}</td>
             <td class="total-red">${idx === 0 ? '$' + o.total_amount.toLocaleString() : ''}</td>
@@ -1777,6 +1974,11 @@
       const eg = state.editingGroup;
       const deadlineLocal = toLocalDatetimeValue(eg.deadline);
 
+      const isDrinkTheme = (eg.theme || 'fruit') === 'drink';
+      const egBank = getGroupBankParts(eg);
+      if (eg.bank_code === undefined) eg.bank_code = egBank.code;
+      if (eg.bank_account === undefined) eg.bank_account = egBank.account;
+
       const itemsHtml = eg.items.map((it, idx) => {
         const ruleParts = [];
         if (it.min_qty > 0) ruleParts.push(`至少滿 ${it.min_qty} 件才成團`);
@@ -1786,26 +1988,28 @@
 
         return `
         <div class="edit-item-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:13px;">品項 #${idx + 1}</strong>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+            <strong style="font-size:13px;color:var(--primary-dark);">📦 品項 #${idx + 1}（未填品名將自動略過）</strong>
             <button class="btn btn-danger btn-sm" onclick="removeDraftItem(${idx})">刪除</button>
           </div>
           <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
             ${it.image_url
               ? `<img class="item-thumb" style="width:54px;height:54px;" src="${escapeHtml(it.image_url)}" />`
               : `<div class="item-thumb" style="width:54px;height:54px;font-size:26px;">${getFruitEmoji(it.name)}</div>`}
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <label class="btn btn-outline btn-sm" style="margin:0;">
                 📷 上傳照片
                 <input type="file" accept="image/*" style="display:none;" onchange="handleUploadPhoto(event, ${idx})" />
               </label>
+              <button class="btn btn-accent btn-sm" onclick="openPresetGallery(${idx})">🎨 範例圖庫</button>
               <button class="btn btn-primary btn-sm" onclick="handleAiPhoto(${idx})">✨ AI 配圖</button>
             </div>
           </div>
           <div class="input-grid" style="margin-bottom:6px;">
-            <div class="field"><label>品名 *</label><input value="${escapeHtml(it.name)}" oninput="state.editingGroup.items[${idx}].name=this.value" placeholder="例：草莓白櫻桃" /></div>
-            <div class="field"><label>規格</label><input value="${escapeHtml(it.spec || '')}" oninput="state.editingGroup.items[${idx}].spec=this.value" placeholder="例：500g/盒" /></div>
+            <div class="field"><label>${isDrinkTheme ? '飲料品名 *' : '品名 *'}</label><input value="${escapeHtml(it.name)}" oninput="state.editingGroup.items[${idx}].name=this.value" placeholder="${isDrinkTheme ? '例：珍珠奶茶' : '例：草莓白櫻桃'}" /></div>
+            <div class="field"><label>${isDrinkTheme ? '杯型／容量' : '規格'}</label><input value="${escapeHtml(it.spec || '')}" oninput="state.editingGroup.items[${idx}].spec=this.value" placeholder="${isDrinkTheme ? '例：L 大杯' : '例：500g/盒'}" /></div>
           </div>
+          ${isDrinkTheme ? '<div class="badge badge-green" style="margin-bottom:8px;">🧋 飲料模式：買家點單自動附「糖度（正常～無糖）＋ 冰塊（正常～熱）」選單</div>' : ''}
           <div class="field" style="margin-bottom:6px;">
             <label>📝 商品特別說明／備註（買家點進去可看完整說明）</label>
             <textarea rows="2" oninput="state.editingGroup.items[${idx}].description=this.value" placeholder="例：日本空運直送、需冷藏保存，建議到貨當天領取！">${escapeHtml(it.description || '')}</textarea>
@@ -1867,9 +2071,15 @@
             <label>💚 LINE Pay 收款資訊（推薦付款）</label>
             <input value="${escapeHtml(eg.line_pay_info || '')}" oninput="state.editingGroup.line_pay_info=this.value" placeholder="例：LINE 好友轉帳給團長 Elvin" />
           </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>🏦 銀行匯款帳號資訊</label>
-            <input value="${escapeHtml(eg.bank_info || '')}" oninput="state.editingGroup.bank_info=this.value" />
+          <div class="input-grid" style="margin-bottom:8px;">
+            <div class="field">
+              <label>🏦 銀行代碼</label>
+              <input value="${escapeHtml(eg.bank_code || '')}" oninput="state.editingGroup.bank_code=this.value" placeholder="例：822" />
+            </div>
+            <div class="field">
+              <label>🏦 匯款帳號</label>
+              <input value="${escapeHtml(eg.bank_account || '')}" oninput="state.editingGroup.bank_account=this.value" placeholder="例：1234-5678-9012" />
+            </div>
           </div>
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:8px 0 12px;">
             <input type="checkbox" ${eg.auto_lock !== false ? 'checked' : ''} onchange="state.editingGroup.auto_lock=this.checked" />
@@ -1936,9 +2146,15 @@
             <label>預設 LINE Pay 收款資訊</label>
             <input id="setDefaultLinePay" value="${escapeHtml(panel.settings.default_line_pay_info || state.features.defaultLinePayInfo || '')}" />
           </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>預設銀行匯款帳號</label>
-            <input id="setDefaultBank" value="${escapeHtml(panel.settings.default_bank_info || state.features.defaultBankInfo || '')}" />
+          <div class="input-grid" style="margin-bottom:8px;">
+            <div class="field">
+              <label>預設銀行代碼</label>
+              <input id="setDefaultBankCode" value="${escapeHtml(panel.settings.default_bank_code || state.features.defaultBankCode || '')}" placeholder="例：822" />
+            </div>
+            <div class="field">
+              <label>預設匯款帳號</label>
+              <input id="setDefaultBankAccount" value="${escapeHtml(panel.settings.default_bank_account || state.features.defaultBankAccount || '')}" placeholder="例：1234-5678-9012" />
+            </div>
           </div>
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:8px 0;">
             <input id="setAiImage" type="checkbox" ${String(panel.settings.enable_ai_image).toUpperCase() === 'TRUE' ? 'checked' : ''} />
@@ -2006,6 +2222,58 @@
       renderAdminView(getActiveGroup());
     }
 
+    function setDrinkOption(itemId, key, val) {
+      if (!state.draftOptions[itemId]) state.draftOptions[itemId] = { sugar: DRINK_SUGARS[0], ice: DRINK_ICES[0] };
+      state.draftOptions[itemId][key] = val;
+    }
+
+    function openPresetGallery(idx) {
+      state.presetTargetIdx = idx;
+      document.getElementById('presetGalleryBody').innerHTML = PRESET_GALLERY.map(group => `
+        <div style="font-size:12px;font-weight:900;color:var(--primary-dark);margin:8px 0 6px;">${group.cat}</div>
+        <div class="preset-grid">
+          ${group.items.map(it => {
+            const url = buildPresetSvgUrl(it.emoji, it.bg1, it.bg2);
+            return `<div class="preset-card" onclick="applyPresetPhoto('${escapeJs(it.emoji)}','${it.bg1}','${it.bg2}','${escapeJs(it.name)}')">
+              <img src="${url}" alt="${escapeHtml(it.name)}" />
+              <span>${escapeHtml(it.name)}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      `).join('');
+      document.getElementById('presetGalleryModal').classList.add('open');
+    }
+
+    function applyPresetPhoto(emoji, bg1, bg2, label) {
+      const idx = state.presetTargetIdx;
+      if (idx < 0 || !state.editingGroup || !state.editingGroup.items[idx]) return;
+      state.editingGroup.items[idx].image_url = buildPresetSvgUrl(emoji, bg1, bg2);
+      closeModal('presetGalleryModal');
+      renderAdminGroupEditor(getActiveGroup());
+      showToast('✅ 已套用「' + label + '」範例圖示');
+    }
+
+    async function toggleLinePayCheckbox(checked) {
+      const g = getActiveGroup();
+      const method = checked ? 'LINE_PAY' : 'UNPAID';
+      const note = checked ? '已 LINE Pay 給團長' : '';
+      if (IS_DEMO) {
+        const my = getMyOrder(g);
+        if (my) {
+          my.payment_method = method;
+          my.bank_last5 = note;
+        }
+        showToast(checked ? '✅ 已勾選「已 LINE Pay 給團長」' : '已取消 LINE Pay 勾選');
+        renderPaymentView(g);
+        return;
+      }
+      try {
+        await apiCall('reportPayment', { groupId: g.group_id, paymentMethod: method, bankLast5: note });
+        showToast(checked ? '✅ 已回報「已 LINE Pay 給團長」' : '已取消 LINE Pay 勾選');
+        await refreshFromServer();
+      } catch (e) { showToast('❌ ' + e.message); }
+    }
+
     function adjustQty(itemId, delta) {
       const cur = Number(state.draftQty[itemId]) || 0;
       state.draftQty[itemId] = Math.max(0, cur + delta);
@@ -2033,6 +2301,13 @@
       state.user.realName = realName;
       localStorage.setItem('gb_real_name', realName);
 
+      const cleanOptions = {};
+      if (g.theme === 'drink') {
+        Object.keys(cleanItems).forEach(iid => {
+          cleanOptions[iid] = state.draftOptions[iid] || { sugar: DRINK_SUGARS[0], ice: DRINK_ICES[0] };
+        });
+      }
+
       if (IS_DEMO) {
         const idx = g.orders.findIndex(o => o.line_user_id === state.user.userId);
         if (totalQty === 0) {
@@ -2047,6 +2322,7 @@
             real_name: realName,
             note: note,
             items: cleanItems,
+            item_options: cleanOptions,
             total_qty: 0,
             total_amount: 0,
             payment_method: idx >= 0 ? g.orders[idx].payment_method : 'UNPAID',
@@ -2067,7 +2343,7 @@
       btn.disabled = true;
       btn.textContent = '⏳ 傳送中...';
       try {
-        const res = await apiCall('submitOrder', { groupId: g.group_id, realName, note, items: cleanItems });
+        const res = await apiCall('submitOrder', { groupId: g.group_id, realName, note, items: cleanItems, itemOptions: cleanOptions });
         showToast(res && res.deleted ? '已取消您的訂單' : '✅ 訂單已儲存！');
         await refreshFromServer();
       } catch (e) {
@@ -2173,20 +2449,26 @@
       } catch (e) { showToast('❌ ' + e.message); }
     }
 
-    // 團長開團編輯動作
-    function createBlankGroupDraft() {
+    // 團長開團編輯動作（水果／甜點／零食／飲料預設 3 個空白品項）
+    function makeBlankItem() {
+      return { item_id: '', name: '', spec: '', description: '', price: 0, limit_qty: 0, min_qty: 0, box_multiple: 0, image_url: '' };
+    }
+
+    function createBlankGroupDraft(themeKey) {
       const tmr = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
       return {
         group_id: '',
         title: '',
         deadline: tmr,
         free_shipping_target: 0,
+        bank_code: state.features.defaultBankCode || '',
+        bank_account: state.features.defaultBankAccount || '',
         bank_info: state.features.defaultBankInfo || '',
         line_pay_info: state.features.defaultLinePayInfo || '',
         pickup_info: '',
-        theme: 'fruit',
+        theme: themeKey || 'fruit',
         auto_lock: true,
-        items: [{ item_id: '', name: '', spec: '', description: '', price: 0, limit_qty: 0, min_qty: 0, box_multiple: 0, image_url: '' }],
+        items: [makeBlankItem(), makeBlankItem(), makeBlankItem()],
       };
     }
 
@@ -2243,12 +2525,14 @@
     }
 
     function startNewGroupDraft() {
-      state.editingGroup = createBlankGroupDraft();
+      const curTheme = (state.editingGroup && state.editingGroup.theme) || 'fruit';
+      state.editingGroup = createBlankGroupDraft(curTheme);
+      applyTheme(state.editingGroup.theme);
       renderAdminGroupEditor(getActiveGroup());
     }
 
     function addDraftItem() {
-      state.editingGroup.items.push({ item_id: '', name: '', spec: '', description: '', price: 0, limit_qty: 0, min_qty: 0, box_multiple: 0, image_url: '' });
+      state.editingGroup.items.push(makeBlankItem());
       renderAdminGroupEditor(getActiveGroup());
     }
 
@@ -2529,8 +2813,12 @@
     }
 
     async function saveSuperSettings() {
+      const bankCode = document.getElementById('setDefaultBankCode').value.trim();
+      const bankAccount = document.getElementById('setDefaultBankAccount').value.trim();
       const settings = {
-        default_bank_info: document.getElementById('setDefaultBank').value.trim(),
+        default_bank_code: bankCode,
+        default_bank_account: bankAccount,
+        default_bank_info: ((bankCode ? '(' + bankCode + ') ' : '') + bankAccount).trim(),
         default_line_pay_info: document.getElementById('setDefaultLinePay').value.trim(),
         enable_ai_image: document.getElementById('setAiImage').checked ? 'TRUE' : 'FALSE',
         ai_image_size: document.getElementById('setAiImageSize').value,
@@ -2539,6 +2827,8 @@
       };
       if (IS_DEMO) {
         state.adminPanel.settings = settings;
+        state.features.defaultBankCode = bankCode;
+        state.features.defaultBankAccount = bankAccount;
         state.features.defaultBankInfo = settings.default_bank_info;
         state.features.defaultLinePayInfo = settings.default_line_pay_info;
         state.features.aiImageSize = settings.ai_image_size;
@@ -2562,7 +2852,21 @@
       g.items.forEach(it => {
         const q = totals[it.item_id] || 0;
         grand += q * it.price;
-        lines.push(`• ${it.name}${it.spec ? ' (' + it.spec + ')' : ''}：${q} 件（$${(q * it.price).toLocaleString()}）`);
+        if (g.theme === 'drink' && q > 0) {
+          // 飲料團自動依糖冰細項分列杯數，直接照唸給飲料店
+          const breakdown = {};
+          g.orders.forEach(o => {
+            const oq = Number(o.items[it.item_id]) || 0;
+            if (oq > 0) {
+              const key = formatItemOptLabel(g, o, it.item_id) || ' [標準]';
+              breakdown[key] = (breakdown[key] || 0) + oq;
+            }
+          });
+          lines.push(`• ${it.name}${it.spec ? ' (' + it.spec + ')' : ''}：共 ${q} 杯（$${(q * it.price).toLocaleString()}）`);
+          Object.keys(breakdown).forEach(k => lines.push(`    - ${k.trim()} × ${breakdown[k]}`));
+        } else {
+          lines.push(`• ${it.name}${it.spec ? ' (' + it.spec + ')' : ''}：${q} 件（$${(q * it.price).toLocaleString()}）`);
+        }
       });
       lines.push('━━━━━━━━━━', `總金額：$${grand.toLocaleString()}`);
       copyText(lines.join('\n'), '✅ 已複製廠商叫貨單');
@@ -2641,7 +2945,7 @@
           const q = o.items[iid];
           rows.push({
             buyer: idx === 0 ? (o.real_name + (o.note ? ' (' + o.note + ')' : '')) : '',
-            item: it.name + (it.spec ? ' ' + it.spec : ''),
+            item: it.name + (it.spec ? ' ' + it.spec : '') + formatItemOptLabel(g, o, iid),
             qty: String(q),
             sub: '$' + (q * it.price).toLocaleString(),
             total: idx === 0 ? ('$' + o.total_amount.toLocaleString()) : '',
