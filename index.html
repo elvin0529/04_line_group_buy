@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <!--
   04_line_group_buy - LINE 團購統計與開團系統 (LINE LIFF 前端單頁)
-  目前版號：v0.8.0（最後更新：2026-12-12）
+  目前版號：v0.8.1（最後更新：2026-12-12）
 
   【近期版次更新紀錄】
+  - v0.8.1 (2026-12-12)：常用商品改為單一內嵌彈窗一次改品名/規格/單價並限制顯示最近 12 筆；Excel 匯出同步存 Drive 並提供外部瀏覽器下載（解決手機 LINE 擋下載）；開團文案新增總院/癌醫放腫群組限用備註。
   - v0.8.0 (2026-12-12)：全站用語統一為「團主」；LINE Pay 說明可手動編輯；甜度精簡為無糖/1/3/5/7/正常並採手機對稱 3×2／6 格網格；飲料備註改小括弧；主管理者新增「歷史封存團購一鍵還原」；輸入框 16px 防 iOS 自動縮放。
   - v0.7.0 (2026-12-12)：常用商品庫依類別多選與編輯；AI 配圖限主管理者；正式 LINE Pay 徽章；合作金庫 006 預設；純件數叫貨單；手動結單確認視窗。
   - v0.6.0 (2026-12-12)：暖陽 5 主題色系；4 大極速快取與單趟回傳；編輯/開新團分離；匯出預覽彈窗；款式 2 省墨 A4 領貨簽名 Excel。
@@ -1223,6 +1224,46 @@
         <button class="btn btn-outline btn-sm" onclick="closeModal('presetGalleryModal')">✕</button>
       </div>
       <div id="presetGalleryBody"></div>
+    </div>
+  </div>
+
+  <!-- 常用商品內嵌編輯彈窗（解決手機 LINE 擋連續 prompt 問題） -->
+  <div id="editCatalogModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>✏️ 編輯常用商品</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('editCatalogModal')">✕</button>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>品名 *</label>
+        <input id="editCatName" type="text" />
+      </div>
+      <div class="input-grid" style="margin-bottom:12px;">
+        <div class="field">
+          <label>規格／單位</label>
+          <input id="editCatSpec" type="text" placeholder="例：600g/盒" />
+        </div>
+        <div class="field">
+          <label>預設單價 ($) *</label>
+          <input id="editCatPrice" type="number" min="0" />
+        </div>
+      </div>
+      <div class="input-grid">
+        <button class="btn btn-outline" onclick="closeModal('editCatalogModal')">取消</button>
+        <button class="btn btn-primary" onclick="confirmEditCatalogItem()">💾 儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Excel 領貨簽名表下載彈窗（相容手機 LINE 與電腦瀏覽器） -->
+  <div id="excelReadyModal" class="modal-backdrop">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:36px;margin-bottom:6px;">📊</div>
+      <h3 style="margin:0 0 8px;color:var(--primary-dark);font-size:17px;">領貨簽名表 Excel 已準備好！</h3>
+      <div id="excelReadyDesc" style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;"></div>
+      <button id="btnExcelExternal" class="btn btn-primary btn-block" style="margin-bottom:8px;" onclick="openExcelExternal()">🌐 用手機瀏覽器下載 Excel (.xls)</button>
+      <button id="btnExcelCopyLink" class="btn btn-outline btn-block" style="margin-bottom:8px;" onclick="copyExcelLink()">📋 複製下載連結（貼到電腦印最方便）</button>
+      <button class="btn btn-outline btn-block" onclick="closeModal('excelReadyModal')">關閉</button>
     </div>
   </div>
 
@@ -3127,7 +3168,8 @@
     function openCatalogModal() {
       const curTheme = (state.editingGroup && state.editingGroup.theme) || 'fruit';
       const meta = THEME_PRESETS[curTheme] || THEME_PRESETS.fruit;
-      const filtered = state.catalog.filter(c => (c.theme || 'fruit') === curTheme);
+      // 僅顯示同類別最近使用的前 12 筆
+      const filtered = state.catalog.filter(c => (c.theme || 'fruit') === curTheme).slice(0, 12);
       const latestSameGroup = state.groups.find(gr => (gr.theme || 'fruit') === curTheme);
       const list = document.getElementById('catalogList');
 
@@ -3139,7 +3181,7 @@
       if (!filtered.length) {
         html += `<div style="color:var(--muted);font-size:13px;padding:12px 0;text-align:center;">尚無「${meta.icon} ${meta.label}」類別的常用商品，開團一次後會自動記錄在這裡！</div>`;
       } else {
-        html += `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">勾選多個「${meta.icon} ${meta.label}」常用商品一次帶入，或直接編輯／刪除：</div>`;
+        html += `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">顯示最近 ${filtered.length} 筆（上限 12 筆），可勾選多項一次帶入或修改：</div>`;
         html += filtered.map(c => `
           <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
             <input type="checkbox" class="cat-multi-check" value="${escapeHtml(c.catalog_id)}" style="width:18px;height:18px;accent-color:var(--primary);flex-shrink:0;" />
@@ -3200,26 +3242,37 @@
       showToast(`✅ 已一次帶入 ${added.length} 個常用商品！`);
     }
 
-    async function editCatalogItem(catalogId) {
+    let _editingCatalogId = '';
+
+    function editCatalogItem(catalogId) {
       const c = state.catalog.find(x => x.catalog_id === catalogId);
       if (!c) return;
-      const newName = prompt('修改常用商品名稱：', c.name);
-      if (newName === null || !newName.trim()) return;
-      const newSpec = prompt('修改規格／單位：', c.spec || '');
-      if (newSpec === null) return;
-      const newPriceStr = prompt('修改預設單價 ($)：', String(c.price || 0));
-      if (newPriceStr === null) return;
-      const newPrice = Math.max(0, Number(newPriceStr) || 0);
+      _editingCatalogId = catalogId;
+      document.getElementById('editCatName').value = c.name || '';
+      document.getElementById('editCatSpec').value = c.spec || '';
+      document.getElementById('editCatPrice').value = c.price || 0;
+      document.getElementById('editCatalogModal').classList.add('open');
+    }
 
+    async function confirmEditCatalogItem() {
+      const catalogId = _editingCatalogId;
+      const c = state.catalog.find(x => x.catalog_id === catalogId);
+      if (!c) return;
+      const newName = document.getElementById('editCatName').value.trim();
+      const newSpec = document.getElementById('editCatSpec').value.trim();
+      const newPrice = Math.max(0, Number(document.getElementById('editCatPrice').value) || 0);
+      if (!newName) { showToast('請輸入商品名稱'); return; }
+
+      closeModal('editCatalogModal');
       if (IS_DEMO) {
-        c.name = newName.trim(); c.spec = newSpec.trim(); c.price = newPrice;
+        c.name = newName; c.spec = newSpec; c.price = newPrice;
         openCatalogModal();
         showToast('✅ 已更新常用商品');
         return;
       }
       showLoading('更新常用商品中...');
       try {
-        const res = await apiCall('hostManageCatalog', { op: 'update', catalogId, item: { name: newName.trim(), spec: newSpec.trim(), price: newPrice } });
+        const res = await apiCall('hostManageCatalog', { op: 'update', catalogId, item: { name: newName, spec: newSpec, price: newPrice } });
         state.catalog = res.catalog || state.catalog;
         openCatalogModal();
         showToast('✅ 已更新常用商品');
@@ -3362,6 +3415,7 @@
         '━━━━━━━━━━',
         `👉 點連結直接登記／修改數量：`,
         shareUrl,
+        '⚠️ 本團購僅限總院／癌醫 放腫團購群組內部成員使用，請勿外傳連結。',
       ];
       openTextPreview('📢 開團公告文案預覽', lines.join('\n'));
     }
@@ -3652,7 +3706,11 @@
     }
 
     // 款式 2：柔和莫蘭迪藍細標頭、極淺灰/白交替、大字體、簽名欄純淨留白、A4 滿版列印 Excel (.xls)
-    function exportPickupExcel() {
+    // 同步存至 Google Drive 解決手機 LINE 內建瀏覽器攔截本機下載的問題
+    let _lastExcelDownloadUrl = '';
+    let _lastExcelViewUrl = '';
+
+    async function exportPickupExcel() {
       const g = getActiveGroup();
       const itemMap = {};
       g.items.forEach(it => { itemMap[it.item_id] = it; });
@@ -3733,14 +3791,44 @@
           </table>
         </body></html>`;
 
-      const blob = new Blob(['\ufeff' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${g.title}_領貨簽名表.xls`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 3000);
-      showToast('📊 已匯出領貨簽名 Excel（款式 2・A4 列印版）！');
+      const fileName = `${g.title}_領貨簽名表.xls`;
+      if (IS_DEMO) {
+        const blob = new Blob(['\ufeff' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        showToast('📊 已下載領貨簽名 Excel（Demo 模式）');
+        return;
+      }
+
+      showLoading('正在產生 Excel 並存至 Google Drive...', '完成後可由手機瀏覽器下載或直接於電腦 Drive 列印');
+      try {
+        const res = await apiCall('hostExportExcelToDrive', { htmlContent: excelHtml, fileName });
+        _lastExcelDownloadUrl = res.downloadUrl;
+        _lastExcelViewUrl = res.viewUrl;
+        document.getElementById('excelReadyDesc').innerHTML =
+          `檔案「<strong>${escapeHtml(res.fileName || fileName)}</strong>」已永久備份至您的 Google Drive（<code>${escapeHtml(res.folderPath || 'Antigravity\\04_line_group_buy\\團購歷史資料')}</code>）。<br>手機請點下方以瀏覽器下載，或複製連結傳到電腦直接列印！`;
+        document.getElementById('excelReadyModal').classList.add('open');
+      } catch (e) {
+        showToast('❌ 匯出失敗：' + e.message);
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function openExcelExternal() {
+      if (!_lastExcelDownloadUrl) return;
+      if (typeof liff !== 'undefined' && liff.isInClient && liff.isInClient()) {
+        liff.openWindow({ url: _lastExcelDownloadUrl, external: true });
+      } else {
+        window.open(_lastExcelDownloadUrl, '_blank');
+      }
+    }
+
+    function copyExcelLink() {
+      if (!_lastExcelViewUrl) return;
+      copyText(_lastExcelViewUrl, '✅ 已複製 Excel Google Drive 連結！');
     }
 
     function exportReportImage() {
