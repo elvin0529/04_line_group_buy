@@ -935,6 +935,7 @@
       user: { userId: '', displayName: '', pictureUrl: '', realName: '', role: 'MEMBER' },
       features: {
         aiImageEnabled: true,
+        aiImageSize: '512px',
         defaultBankInfo: '(822) 1234-5678-9012（團長 Elvin）',
         defaultLinePayInfo: 'LINE Pay 好友轉帳給團長 Elvin（手機 0912-345-678）',
       },
@@ -1875,9 +1876,16 @@
             超過結單時間自動鎖單
           </label>
 
-          <div class="card-title" style="margin-top:12px;">
+          <div class="card-title" style="margin-top:12px;flex-wrap:wrap;gap:6px;">
             <span>品項清單（${eg.items.length} 項）</span>
-            <button class="btn btn-outline btn-sm" onclick="openCatalogModal()">📂 從常用帶入</button>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select id="quickAiSize" onchange="state.features.aiImageSize=this.value" style="padding:5px 7px;border:1px solid #D5CEC2;border-radius:8px;font-size:11px;font-family:inherit;background:#fff;">
+                <option value="512px" ${(state.features.aiImageSize || '512px') === '512px' ? 'selected' : ''}>⚡ AI圖 512px(最快)</option>
+                <option value="1K" ${state.features.aiImageSize === '1K' ? 'selected' : ''}>🖼️ AI圖 1K(標準)</option>
+                <option value="2K" ${state.features.aiImageSize === '2K' ? 'selected' : ''}>💎 AI圖 2K(高畫質)</option>
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="openCatalogModal()">📂 從常用帶入</button>
+            </div>
           </div>
           ${itemsHtml}
           <button class="btn btn-outline btn-block" style="margin-bottom:10px;" onclick="addDraftItem()">＋ 新增空白品項</button>
@@ -1936,6 +1944,14 @@
             <input id="setAiImage" type="checkbox" ${String(panel.settings.enable_ai_image).toUpperCase() === 'TRUE' ? 'checked' : ''} />
             開放團長使用「✨ AI 幫我配圖」（需設 GEMINI_API_KEY）
           </label>
+          <div class="field" style="margin-bottom:8px;">
+            <label>預設 AI 配圖解析度（越低出圖越快）</label>
+            <select id="setAiImageSize">
+              <option value="512px" ${(panel.settings.ai_image_size || state.features.aiImageSize || '512px') === '512px' ? 'selected' : ''}>⚡ 512px 極速示意圖（推薦・最快）</option>
+              <option value="1K" ${(panel.settings.ai_image_size || state.features.aiImageSize) === '1K' ? 'selected' : ''}>🖼️ 1K 標準清晰</option>
+              <option value="2K" ${(panel.settings.ai_image_size || state.features.aiImageSize) === '2K' ? 'selected' : ''}>💎 2K 高解析</option>
+            </select>
+          </div>
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:8px 0;">
             <input id="setLinePush" type="checkbox" ${String(panel.settings.enable_line_push).toUpperCase() === 'TRUE' ? 'checked' : ''} />
             開啟「差 1 盒成箱」自動推播至 LINE 群組（選配）
@@ -2320,8 +2336,9 @@
         return;
       }
       try {
-        showToast('✨ AI 正在為「' + it.name + '」生成商品照...');
-        const res = await apiCall('hostGenerateAiImage', { itemName: it.name + ' ' + (it.spec || '') });
+        const size = state.features.aiImageSize || '512px';
+        showToast('✨ AI 正在快速生成「' + it.name + '」示意圖 (' + size + ')...');
+        const res = await apiCall('hostGenerateAiImage', { itemName: it.name + ' ' + (it.spec || ''), imageSize: size });
         it.image_url = res.imageUrl;
         renderAdminGroupEditor(getActiveGroup());
         showToast('✅ AI 配圖完成！');
@@ -2516,6 +2533,7 @@
         default_bank_info: document.getElementById('setDefaultBank').value.trim(),
         default_line_pay_info: document.getElementById('setDefaultLinePay').value.trim(),
         enable_ai_image: document.getElementById('setAiImage').checked ? 'TRUE' : 'FALSE',
+        ai_image_size: document.getElementById('setAiImageSize').value,
         enable_line_push: document.getElementById('setLinePush').checked ? 'TRUE' : 'FALSE',
         line_group_id: document.getElementById('setLineGroupId').value.trim(),
       };
@@ -2523,6 +2541,7 @@
         state.adminPanel.settings = settings;
         state.features.defaultBankInfo = settings.default_bank_info;
         state.features.defaultLinePayInfo = settings.default_line_pay_info;
+        state.features.aiImageSize = settings.ai_image_size;
         showToast('✅ 系統設定已儲存（Demo）');
         return;
       }
